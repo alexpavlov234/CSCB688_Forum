@@ -11,7 +11,7 @@ $border-radius-sm: 0.25rem;
 $body-bg: #f8f9fa;
 $font-family-sans-serif: 'Segoe UI', Roboto, "Helvetica Neue", Arial, sans-serif;
 
-@import "../../node_modules/bootstrap/scss/bootstrap";
+@import "../node_modules/bootstrap/scss/bootstrap";
 
 .main-content {
   min-height: 80vh;

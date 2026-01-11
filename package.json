@@ -4,8 +4,8 @@
   "description": "Уеб-базирана форум система с PHP и Bootstrap 5 (SCSS)",
   "main": "index.php",
   "scripts": {
-    "build-css": "sass public/scss/main.scss public/css/style.css",
-    "watch-css": "sass --watch public/scss/main.scss public/css/style.css"
+    "build-css": "sass scss/main.scss public/css/style.css",
+    "watch-css": "sass --watch scss/main.scss public/css/style.css"
   },
   "keywords": [
     "php",
