@@ -87,4 +87,79 @@ class TopicController extends BaseController {
         $topicModel->lock($topicId);
         $this->redirect('/topic?id=' . $topicId);
     }
+
+    public function editPost() {
+        $id = $_GET['id'] ?? null;
+        if (!$id) $this->redirect('/');
+
+        $postModel = new Post();
+        $post = $postModel->getById($id);
+
+        if (!$post || ($post['user_id'] != $_SESSION['user_id'] && !$this->isAdmin())) {
+            die('Нямате права или постът не съществува.');
+        }
+
+        $this->view('topic/edit_post', ['post' => $post]);
+    }
+
+    public function updatePost() {
+        $id = $_POST['id'] ?? null;
+        $content = $_POST['content'] ?? '';
+
+        $postModel = new Post();
+        $post = $postModel->getById($id);
+
+        if (!$post || ($post['user_id'] != $_SESSION['user_id'] && !$this->isAdmin())) {
+            die('Нямате права.');
+        }
+
+        $postModel->update($id, $content);
+        $this->redirect('/topic?id=' . $post['topic_id']);
+    }
+
+    public function deletePost() {
+        $id = $_POST['id'] ?? null;
+
+        $postModel = new Post();
+        $post = $postModel->getById($id);
+
+        if (!$post || ($post['user_id'] != $_SESSION['user_id'] && !$this->isAdmin())) {
+            die('Нямате права.');
+        }
+
+        $postModel->delete($id);
+
+        // Ако е бил единственият пост в темата, темата ще е празна. 
+        // В реална система може да искаме да изтрием темата.
+        $this->redirect('/topic?id=' . $post['topic_id']);
+    }
+
+    public function edit() {
+        $id = $_GET['id'] ?? null;
+        if (!$id) $this->redirect('/');
+
+        $topicModel = new Topic();
+        $topic = $topicModel->getById($id);
+
+        if (!$topic || ($topic['user_id'] != $_SESSION['user_id'] && !$this->isAdmin())) {
+            die('Нямате права.');
+        }
+
+        $this->view('topic/edit', ['topic' => $topic]);
+    }
+
+    public function update() {
+        $id = $_POST['id'] ?? null;
+        $title = $_POST['title'] ?? '';
+
+        $topicModel = new Topic();
+        $topic = $topicModel->getById($id);
+
+        if (!$topic || ($topic['user_id'] != $_SESSION['user_id'] && !$this->isAdmin())) {
+            die('Нямате права.');
+        }
+
+        $topicModel->update($id, $title);
+        $this->redirect('/topic?id=' . $id);
+    }
 }

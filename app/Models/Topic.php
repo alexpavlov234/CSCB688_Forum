@@ -38,4 +38,27 @@ class Topic {
         $stmt = $this->db->prepare("UPDATE topics SET is_locked = 1 WHERE id = ?");
         return $stmt->execute([$id]);
     }
+
+    public function update($id, $title) {
+        $stmt = $this->db->prepare("UPDATE topics SET title = ? WHERE id = ?");
+        return $stmt->execute([$title, $id]);
+    }
+
+    public function delete($id) {
+        $stmt = $this->db->prepare("DELETE FROM topics WHERE id = ?");
+        return $stmt->execute([$id]);
+    }
+
+    public function search($query) {
+        $sql = "SELECT t.*, u.username, c.title as category_name,
+                (SELECT COUNT(*) FROM posts WHERE topic_id = t.id) as reply_count
+                FROM topics t
+                JOIN users u ON t.user_id = u.id
+                JOIN categories c ON t.category_id = c.id
+                WHERE t.title LIKE ?
+                ORDER BY t.created_at DESC";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute(['%' . $query . '%']);
+        return $stmt->fetchAll();
+    }
 }

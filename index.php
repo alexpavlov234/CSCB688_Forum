@@ -15,6 +15,7 @@ use App\Core\Router;
 use App\Controllers\HomeController;
 use App\Controllers\AuthController;
 use App\Controllers\TopicController;
+use App\Controllers\UserController;
 use App\Controllers\AdminController; // <--- ВАЖНО: Добави това
 
 $router = new Router();
@@ -27,12 +28,23 @@ $router->get('/register', [AuthController::class, 'register']);
 $router->post('/register', [AuthController::class, 'handleRegister']);
 $router->get('/logout', [AuthController::class, 'logout']);
 
+$router->get('/profile', [UserController::class, 'profile']);
+
 $router->get('/category', [TopicController::class, 'index']);
 $router->get('/topic', [TopicController::class, 'show']);
 $router->get('/topic/create', [TopicController::class, 'create']);
 $router->post('/topic/create', [TopicController::class, 'store']);
 $router->post('/topic/reply', [TopicController::class, 'storeReply']);
 $router->post('/topic/lock', [TopicController::class, 'lock']);
+
+// Редактиране на тема
+$router->get('/topic/edit', [TopicController::class, 'edit']);
+$router->post('/topic/update', [TopicController::class, 'update']);
+
+// Постове
+$router->get('/post/edit', [TopicController::class, 'editPost']);
+$router->post('/post/update', [TopicController::class, 'updatePost']);
+$router->post('/post/delete', [TopicController::class, 'deletePost']);
 
 // --- АДМИН ПАНЕЛ МАРШРУТИ ---
 $router->get('/admin', [AdminController::class, 'index']);

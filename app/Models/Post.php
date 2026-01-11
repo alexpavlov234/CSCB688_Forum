@@ -24,4 +24,20 @@ class Post {
         $stmt = $this->db->prepare("INSERT INTO posts (topic_id, user_id, content) VALUES (?, ?, ?)");
         return $stmt->execute([$topicId, $userId, $content]);
     }
+
+    public function getById($id) {
+        $stmt = $this->db->prepare("SELECT * FROM posts WHERE id = ?");
+        $stmt->execute([$id]);
+        return $stmt->fetch();
+    }
+
+    public function update($id, $content) {
+        $stmt = $this->db->prepare("UPDATE posts SET content = ? WHERE id = ?");
+        return $stmt->execute([$content, $id]);
+    }
+
+    public function delete($id) {
+        $stmt = $this->db->prepare("DELETE FROM posts WHERE id = ?");
+        return $stmt->execute([$id]);
+    }
 }

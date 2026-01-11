@@ -30,4 +30,35 @@ class User {
         $stmt = $this->db->prepare("UPDATE users SET is_blocked = ? WHERE id = ? AND role != 'admin'");
         return $stmt->execute([$status, $id]);
     }
+
+    public function getById($id) {
+        $stmt = $this->db->prepare("SELECT id, username, email, role, avatar, created_at, is_blocked FROM users WHERE id = ?");
+        $stmt->execute([$id]);
+        return $stmt->fetch();
+    }
+
+    public function getUserStats($userId) {
+        $stmt = $this->db->prepare("
+            SELECT 
+                (SELECT COUNT(*) FROM topics WHERE user_id = ?) as topics_count,
+                (SELECT COUNT(*) FROM posts WHERE user_id = ?) as posts_count
+        ");
+        $stmt->execute([$userId, $userId]);
+        return $stmt->fetch();
+    }
+
+    public function getRecentPosts($userId, $limit = 5) {
+        $stmt = $this->db->prepare("
+            SELECT p.*, t.title as topic_title 
+            FROM posts p 
+            JOIN topics t ON p.topic_id = t.id 
+            WHERE p.user_id = ? 
+            ORDER BY p.created_at DESC 
+            LIMIT ?
+        ");
+        $stmt->bindValue(1, $userId, PDO::PARAM_INT);
+        $stmt->bindValue(2, $limit, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
 }

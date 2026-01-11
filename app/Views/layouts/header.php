@@ -14,6 +14,10 @@
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
+            <form class="d-flex mx-auto" action="/" method="GET">
+                <input class="form-control me-2" type="search" name="search" placeholder="Търси тема..." aria-label="Search">
+                <button class="btn btn-outline-light" type="submit">Търсене</button>
+            </form>
             <ul class="navbar-nav ms-auto">
                 <?php if (isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'admin'): ?>
                     <li class="nav-item">
@@ -22,7 +26,11 @@
                 <?php endif; ?>
 
                 <?php if (isset($_SESSION['user_id'])): ?>
-                    <li class="nav-item"><span class="nav-link text-white">Здравей, <?= htmlspecialchars($_SESSION['username']) ?></span></li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="/profile?id=<?= $_SESSION['user_id'] ?>">
+                            Здравей, <?= htmlspecialchars($_SESSION['username']) ?>
+                        </a>
+                    </li>
                     <li class="nav-item"><a class="nav-link" href="/logout">Изход</a></li>
                 <?php else: ?>
                     <li class="nav-item"><a class="nav-link" href="/login">Вход</a></li>

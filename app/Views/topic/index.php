@@ -27,7 +27,9 @@
                         </h5>
                         <small>Последно: <?= date('d.m.Y H:i', strtotime($topic['last_activity'] ?? $topic['created_at'])) ?></small>
                     </div>
-                    <p class="mb-1">Автор: <?= htmlspecialchars($topic['username']) ?></p>
+                    <p class="mb-1">
+                        Автор: <a href="/profile?id=<?= $topic['user_id'] ?>"><?= htmlspecialchars($topic['username']) ?></a>
+                    </p>
                     <small>Отговори: <?= $topic['reply_count'] ?></small>
                 </a>
             <?php endforeach; ?>
