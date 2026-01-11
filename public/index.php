@@ -1,11 +1,6 @@
 <?php
 session_start();
 
-$scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME']);
-$webRoot = str_replace('/index.php', '', $scriptName);
-
-define('WEB_ROOT', $webRoot);
-
 spl_autoload_register(function ($class) {
     $prefix = 'App\\';
     $base_dir = __DIR__ . '/../app/';
