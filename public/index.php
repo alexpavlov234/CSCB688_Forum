@@ -1,0 +1,41 @@
+<?php
+session_start();
+
+$scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME']);
+$webRoot = str_replace('/index.php', '', $scriptName);
+
+define('WEB_ROOT', $webRoot);
+
+spl_autoload_register(function ($class) {
+    $prefix = 'App\\';
+    $base_dir = __DIR__ . '/../app/';
+    $len = strlen($prefix);
+    if (strncmp($prefix, $class, $len) !== 0) return;
+    $relative_class = substr($class, $len);
+    $file = $base_dir . str_replace('\\', '/', $relative_class) . '.php';
+    if (file_exists($file)) require $file;
+});
+
+use App\Core\Router;
+use App\Controllers\HomeController;
+use App\Controllers\AuthController;
+use App\Controllers\TopicController;
+
+$router = new Router();
+
+// Дефиниране на маршрути
+$router->get('/', [HomeController::class, 'index']);
+$router->get('/login', [AuthController::class, 'login']);
+$router->post('/login', [AuthController::class, 'handleLogin']);
+$router->get('/register', [AuthController::class, 'register']);
+$router->post('/register', [AuthController::class, 'handleRegister']);
+$router->get('/logout', [AuthController::class, 'logout']);
+
+$router->get('/category', [TopicController::class, 'index']);
+$router->get('/topic', [TopicController::class, 'show']);
+$router->get('/topic/create', [TopicController::class, 'create']);
+$router->post('/topic/create', [TopicController::class, 'store']);
+$router->post('/topic/reply', [TopicController::class, 'storeReply']);
+$router->post('/topic/lock', [TopicController::class, 'lock']);
+
+$router->resolve();
