@@ -36,7 +36,12 @@ class TopicController extends BaseController {
         if (!$this->isLoggedIn()) $this->redirect('/login');
 
         $categoryId = $_GET['category_id'] ?? null;
-        $this->view('topic/create', ['category_id' => $categoryId]);
+        if (!$categoryId) $this->redirect('/');
+
+        $categoryModel = new Category();
+        $category = $categoryModel->getById($categoryId);
+
+        $this->view('topic/create', ['category' => $category]);
     }
 
     public function store() {
@@ -99,7 +104,10 @@ class TopicController extends BaseController {
             die('Нямате права или постът не съществува.');
         }
 
-        $this->view('topic/edit_post', ['post' => $post]);
+        $topicModel = new Topic();
+        $topic = $topicModel->getById($post['topic_id']);
+
+        $this->view('topic/edit_post', ['post' => $post, 'topic' => $topic]);
     }
 
     public function updatePost() {

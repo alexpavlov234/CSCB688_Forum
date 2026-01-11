@@ -31,7 +31,7 @@
         <div class="card-header d-flex justify-content-between">
             <span>
                 <strong><a href="/profile?id=<?= $post['user_id'] ?>"><?= htmlspecialchars($post['username']) ?></a></strong>
-                <span class="badge bg-secondary"><?= $post['role'] ?></span>
+                <span class="badge bg-secondary"><?= $post['role'] === 'admin' ? 'Администратор' : 'Потребител' ?></span>
             </span>
             <div class="d-flex align-items-center gap-3">
                 <span class="text-muted"><?= date('d.m.Y H:i', strtotime($post['created_at'])) ?></span>

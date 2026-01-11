@@ -21,7 +21,7 @@
             <ul class="navbar-nav ms-auto">
                 <?php if (isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'admin'): ?>
                     <li class="nav-item">
-                        <a class="nav-link text-warning fw-bold" href="/admin">Админ Панел</a>
+                        <a class="nav-link text-warning fw-bold" href="/admin">Администраторски панел</a>
                     </li>
                 <?php endif; ?>
 

@@ -2,7 +2,7 @@
 
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="/admin">Админ панел</a></li>
+            <li class="breadcrumb-item"><a href="/admin">Администраторски панел</a></li>
             <li class="breadcrumb-item active">Потребители</li>
         </ol>
     </nav>
@@ -34,7 +34,7 @@
                             <td><?= htmlspecialchars($user['email']) ?></td>
                             <td>
                                 <span class="badge rounded-pill bg-<?= $user['role'] === 'admin' ? 'danger' : 'info' ?> px-3">
-                                    <?= ucfirst($user['role']) ?>
+                                    <?= $user['role'] === 'admin' ? 'Администратор' : 'Потребител' ?>
                                 </span>
                             </td>
                             <td>
@@ -50,8 +50,8 @@
                                         <form action="/admin/user/role" method="POST" class="d-inline">
                                             <input type="hidden" name="user_id" value="<?= $user['id'] ?>">
                                             <select name="role" class="form-select form-select-sm d-inline-block w-auto" onchange="this.form.submit()">
-                                                <option value="user" <?= $user['role'] === 'user' ? 'selected' : '' ?>>User</option>
-                                                <option value="admin" <?= $user['role'] === 'admin' ? 'selected' : '' ?>>Admin</option>
+                                                <option value="user" <?= $user['role'] === 'user' ? 'selected' : '' ?>>Потребител</option>
+                                                <option value="admin" <?= $user['role'] === 'admin' ? 'selected' : '' ?>>Администратор</option>
                                             </select>
                                         </form>
 

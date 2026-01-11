@@ -2,7 +2,7 @@
 
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="/admin">Админ панел</a></li>
+            <li class="breadcrumb-item"><a href="/admin">Администраторски панел</a></li>
             <li class="breadcrumb-item active">Категории</li>
         </ol>
     </nav>
