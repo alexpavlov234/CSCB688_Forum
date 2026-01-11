@@ -25,4 +25,14 @@ class Category {
         $stmt->execute([$id]);
         return $stmt->fetch();
     }
+
+    public function create($title, $description, $sortOrder) {
+        $stmt = $this->db->prepare("INSERT INTO categories (title, description, sort_order) VALUES (?, ?, ?)");
+        return $stmt->execute([$title, $description, $sortOrder]);
+    }
+
+    public function delete($id) {
+        $stmt = $this->db->prepare("DELETE FROM categories WHERE id = ?");
+        return $stmt->execute([$id]);
+    }
 }

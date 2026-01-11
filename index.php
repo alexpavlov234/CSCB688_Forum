@@ -15,6 +15,7 @@ use App\Core\Router;
 use App\Controllers\HomeController;
 use App\Controllers\AuthController;
 use App\Controllers\TopicController;
+use App\Controllers\AdminController; // <--- ВАЖНО: Добави това
 
 $router = new Router();
 
@@ -32,5 +33,17 @@ $router->get('/topic/create', [TopicController::class, 'create']);
 $router->post('/topic/create', [TopicController::class, 'store']);
 $router->post('/topic/reply', [TopicController::class, 'storeReply']);
 $router->post('/topic/lock', [TopicController::class, 'lock']);
+
+// --- АДМИН ПАНЕЛ МАРШРУТИ ---
+$router->get('/admin', [AdminController::class, 'index']);
+
+// Категории
+$router->get('/admin/categories', [AdminController::class, 'categories']);
+$router->post('/admin/category/create', [AdminController::class, 'storeCategory']);
+$router->post('/admin/category/delete', [AdminController::class, 'deleteCategory']);
+
+// Потребители
+$router->get('/admin/users', [AdminController::class, 'users']);
+$router->post('/admin/user/block', [AdminController::class, 'blockUser']);
 
 $router->resolve();

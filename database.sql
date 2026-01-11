@@ -9,7 +9,8 @@ CREATE TABLE users
     password   VARCHAR(255) NOT NULL,
     role       ENUM ('user', 'admin') DEFAULT 'user',
     avatar     VARCHAR(255)           DEFAULT NULL,
-    created_at TIMESTAMP              DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP              DEFAULT CURRENT_TIMESTAMP,
+    is_blocked TINYINT(1) DEFAULT 0
 );
 
 CREATE TABLE categories
@@ -43,8 +44,31 @@ CREATE TABLE posts
     FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 );
 
--- Примерни данни за категории
+
 INSERT INTO categories (title, description, sort_order)
 VALUES ('Общи дискусии', 'Място за всичко, което не попада другаде', 1),
        ('Програмиране', 'PHP, JS, SQL и други', 2),
        ('Новини', 'Актуални събития от света на технологиите', 3);
+
+INSERT INTO users (username, email, password, role)
+VALUES
+    ('Admin', 'admin@forum.com', '$2y$10$Zj/FolQfg4VD41LYi7WqSekaqPXLo9v5bRB0V6RnUiiAspcojJXcW', 'admin'),
+    ('Ivan', 'ivan@test.com', '$2y$10$Zj/FolQfg4VD41LYi7WqSekaqPXLo9v5bRB0V6RnUiiAspcojJXcW', 'user');
+
+
+INSERT INTO topics (category_id, user_id, title)
+VALUES (1, 1, 'Добре дошли във форума! Правила.');
+
+
+INSERT INTO topics (category_id, user_id, title)
+VALUES (2, 2, 'Помощ с инсталацията на XAMPP');
+
+
+INSERT INTO posts (topic_id, user_id, content)
+VALUES (1, 1, 'Здравейте! Това е първата тема във форума. Моля спазвайте добрия тон.');
+
+INSERT INTO posts (topic_id, user_id, content)
+VALUES (2, 2, 'Някой може ли да ми каже защо Apache не тръгва? Пише, че порт 80 е зает.');
+
+INSERT INTO posts (topic_id, user_id, content)
+VALUES (2, 1, 'Здравей, Иван! Най-вероятно MySQL ти заема порта. Опитай да го спреш.');
