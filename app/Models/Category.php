@@ -1,0 +1,28 @@
+<?php
+namespace App\Models;
+use App\Config\Database;
+
+class Category {
+    private $db;
+
+    public function __construct() {
+        $this->db = Database::getInstance();
+    }
+
+    public function getAll() {
+        $sql = "SELECT c.*, 
+                (SELECT COUNT(*) FROM topics WHERE category_id = c.id) as topic_count,
+                (SELECT created_at FROM posts 
+                 WHERE topic_id IN (SELECT id FROM topics WHERE category_id = c.id) 
+                 ORDER BY created_at DESC LIMIT 1) as last_post_date
+                FROM categories c 
+                ORDER BY c.sort_order ASC";
+        return $this->db->query($sql)->fetchAll();
+    }
+
+    public function getById($id) {
+        $stmt = $this->db->prepare("SELECT * FROM categories WHERE id = ?");
+        $stmt->execute([$id]);
+        return $stmt->fetch();
+    }
+}
