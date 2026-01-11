@@ -45,17 +45,29 @@
                                 <?php endif; ?>
                             </td>
                             <td class="text-end pe-4">
-                                <?php if($user['role'] !== 'admin'): ?>
-                                    <form action="/admin/user/block" method="POST" style="display:inline;">
-                                        <input type="hidden" name="user_id" value="<?= $user['id'] ?>">
-                                        <?php if($user['is_blocked']): ?>
-                                            <input type="hidden" name="unblock" value="1">
-                                            <button class="btn btn-sm btn-outline-success">Отблокирай</button>
-                                        <?php else: ?>
-                                            <button class="btn btn-sm btn-outline-warning">Блокирай</button>
-                                        <?php endif; ?>
-                                    </form>
-                                <?php endif; ?>
+                                <div class="d-flex justify-content-end gap-2">
+                                    <?php if($user['id'] != $_SESSION['user_id']): ?>
+                                        <form action="/admin/user/role" method="POST" class="d-inline">
+                                            <input type="hidden" name="user_id" value="<?= $user['id'] ?>">
+                                            <select name="role" class="form-select form-select-sm d-inline-block w-auto" onchange="this.form.submit()">
+                                                <option value="user" <?= $user['role'] === 'user' ? 'selected' : '' ?>>User</option>
+                                                <option value="admin" <?= $user['role'] === 'admin' ? 'selected' : '' ?>>Admin</option>
+                                            </select>
+                                        </form>
+
+                                        <form action="/admin/user/block" method="POST" class="d-inline">
+                                            <input type="hidden" name="user_id" value="<?= $user['id'] ?>">
+                                            <?php if($user['is_blocked']): ?>
+                                                <input type="hidden" name="unblock" value="1">
+                                                <button class="btn btn-sm btn-outline-success">Отблокирай</button>
+                                            <?php else: ?>
+                                                <button class="btn btn-sm btn-outline-warning">Блокирай</button>
+                                            <?php endif; ?>
+                                        </form>
+                                    <?php else: ?>
+                                        <span class="text-muted small">Ти (ти си админ)</span>
+                                    <?php endif; ?>
+                                </div>
                             </td>
                         </tr>
                     <?php endforeach; ?>

@@ -3,21 +3,35 @@ namespace App\Controllers;
 
 use App\Models\Category;
 use App\Models\User;
+use App\Models\Topic;
+use App\Models\Post;
 
 class AdminController extends BaseController {
 
-    // Помощен метод за проверка на правата
     private function ensureAdmin() {
         if (!$this->isAdmin()) {
             $this->redirect('/');
-            exit; // Спираме изпълнението, ако не е админ
+            exit;
         }
     }
 
     public function index() {
         $this->ensureAdmin();
-        $this->view('admin/dashboard');
+        
+        $userModel = new User();
+        $topicModel = new Topic();
+        $postModel = new Post();
+
+        $stats = [
+            'users' => $userModel->getTotalCount(),
+            'topics' => $topicModel->getTotalCount(),
+            'posts' => $postModel->getTotalCount()
+        ];
+
+        $this->view('admin/dashboard', ['stats' => $stats]);
     }
+
+    // --- Категории ---
 
     public function categories() {
         $this->ensureAdmin();
@@ -25,30 +39,48 @@ class AdminController extends BaseController {
         $this->view('admin/categories', ['categories' => $catModel->getAll()]);
     }
 
+    public function editCategory() {
+        $this->ensureAdmin();
+        $id = $_GET['id'] ?? null;
+        if (!$id) $this->redirect('/admin/categories');
+
+        $catModel = new Category();
+        $category = $catModel->getById($id);
+        $this->view('admin/edit_category', ['category' => $category]);
+    }
+
+    public function updateCategory() {
+        $this->ensureAdmin();
+        $id = $_POST['id'];
+        $title = $_POST['title'];
+        $description = $_POST['description'];
+        $sortOrder = $_POST['sort_order'];
+
+        $catModel = new Category();
+        $catModel->update($id, $title, $description, $sortOrder);
+        $this->redirect('/admin/categories');
+    }
+
     public function storeCategory() {
         $this->ensureAdmin();
-
         $title = $_POST['title'];
         $description = $_POST['description'];
         $sortOrder = $_POST['sort_order'] ?? 0;
 
         $catModel = new Category();
         $catModel->create($title, $description, $sortOrder);
-
         $this->redirect('/admin/categories');
     }
 
     public function deleteCategory() {
         $this->ensureAdmin();
-
         $id = $_POST['id'];
         $catModel = new Category();
         $catModel->delete($id);
-
         $this->redirect('/admin/categories');
     }
 
-    // --- Управление на Потребители ---
+    // --- Потребители ---
 
     public function users() {
         $this->ensureAdmin();
@@ -58,14 +90,40 @@ class AdminController extends BaseController {
 
     public function blockUser() {
         $this->ensureAdmin();
-
         $userId = $_POST['user_id'];
-        // Ако има POST поле 'unblock', значи отблокираме (status 0), иначе блокираме (status 1)
         $status = isset($_POST['unblock']) ? 0 : 1;
-
         $userModel = new User();
         $userModel->toggleBlock($userId, $status);
-
         $this->redirect('/admin/users');
+    }
+
+    public function changeRole() {
+        $this->ensureAdmin();
+        $userId = $_POST['user_id'];
+        $role = $_POST['role'];
+        
+        if ($userId == $_SESSION['user_id']) {
+            $this->redirect('/admin/users');
+        }
+
+        $userModel = new User();
+        $userModel->changeRole($userId, $role);
+        $this->redirect('/admin/users');
+    }
+
+    // --- Теми ---
+
+    public function topics() {
+        $this->ensureAdmin();
+        $topicModel = new Topic();
+        $this->view('admin/topics', ['topics' => $topicModel->getAllAdmin()]);
+    }
+
+    public function deleteTopic() {
+        $this->ensureAdmin();
+        $id = $_POST['id'];
+        $topicModel = new Topic();
+        $topicModel->delete($id);
+        $this->redirect('/admin/topics');
     }
 }

@@ -60,10 +60,13 @@
                                     <span class="badge bg-light text-dark border"><?= $cat['sort_order'] ?></span>
                                 </td>
                                 <td class="text-end pe-4">
-                                    <form action="/admin/category/delete" method="POST" onsubmit="return confirm('Сигурни ли сте? Всички теми в категорията ще бъдат изтрити!');">
-                                        <input type="hidden" name="id" value="<?= $cat['id'] ?>">
-                                        <button type="submit" class="btn btn-sm btn-link text-danger text-decoration-none">Изтрий</button>
-                                    </form>
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <a href="/admin/category/edit?id=<?= $cat['id'] ?>" class="btn btn-sm btn-outline-primary">Редактирай</a>
+                                        <form action="/admin/category/delete" method="POST" onsubmit="return confirm('Сигурни ли сте? Всички теми в категорията ще бъдат изтрити!');">
+                                            <input type="hidden" name="id" value="<?= $cat['id'] ?>">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Изтрий</button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

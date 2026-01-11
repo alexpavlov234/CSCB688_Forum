@@ -40,4 +40,8 @@ class Post {
         $stmt = $this->db->prepare("DELETE FROM posts WHERE id = ?");
         return $stmt->execute([$id]);
     }
+
+    public function getTotalCount() {
+        return $this->db->query("SELECT COUNT(*) FROM posts")->fetchColumn();
+    }
 }

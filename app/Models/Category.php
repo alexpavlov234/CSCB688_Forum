@@ -35,4 +35,9 @@ class Category {
         $stmt = $this->db->prepare("DELETE FROM categories WHERE id = ?");
         return $stmt->execute([$id]);
     }
+
+    public function update($id, $title, $description, $sortOrder) {
+        $stmt = $this->db->prepare("UPDATE categories SET title = ?, description = ?, sort_order = ? WHERE id = ?");
+        return $stmt->execute([$title, $description, $sortOrder, $id]);
+    }
 }

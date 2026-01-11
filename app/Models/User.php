@@ -61,4 +61,13 @@ class User {
         $stmt->execute();
         return $stmt->fetchAll();
     }
+
+    public function getTotalCount() {
+        return $this->db->query("SELECT COUNT(*) FROM users")->fetchColumn();
+    }
+
+    public function changeRole($id, $role) {
+        $stmt = $this->db->prepare("UPDATE users SET role = ? WHERE id = ?");
+        return $stmt->execute([$role, $id]);
+    }
 }

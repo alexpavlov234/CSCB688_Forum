@@ -61,4 +61,18 @@ class Topic {
         $stmt->execute(['%' . $query . '%']);
         return $stmt->fetchAll();
     }
+
+    public function getAllAdmin() {
+        $sql = "SELECT t.*, u.username, c.title as category_name,
+                (SELECT COUNT(*) FROM posts WHERE topic_id = t.id) as reply_count
+                FROM topics t
+                JOIN users u ON t.user_id = u.id
+                JOIN categories c ON t.category_id = c.id
+                ORDER BY t.created_at DESC";
+        return $this->db->query($sql)->fetchAll();
+    }
+
+    public function getTotalCount() {
+        return $this->db->query("SELECT COUNT(*) FROM topics")->fetchColumn();
+    }
 }

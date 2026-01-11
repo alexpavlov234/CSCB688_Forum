@@ -51,11 +51,18 @@ $router->get('/admin', [AdminController::class, 'index']);
 
 // Категории
 $router->get('/admin/categories', [AdminController::class, 'categories']);
+$router->get('/admin/category/edit', [AdminController::class, 'editCategory']);
+$router->post('/admin/category/update', [AdminController::class, 'updateCategory']);
 $router->post('/admin/category/create', [AdminController::class, 'storeCategory']);
 $router->post('/admin/category/delete', [AdminController::class, 'deleteCategory']);
 
 // Потребители
 $router->get('/admin/users', [AdminController::class, 'users']);
 $router->post('/admin/user/block', [AdminController::class, 'blockUser']);
+$router->post('/admin/user/role', [AdminController::class, 'changeRole']);
+
+// Теми
+$router->get('/admin/topics', [AdminController::class, 'topics']);
+$router->post('/admin/topic/delete', [AdminController::class, 'deleteTopic']);
 
 $router->resolve();
