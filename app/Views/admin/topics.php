@@ -50,11 +50,13 @@
                         <!-- Pin/Unpin -->
                         <?php if (!empty($topic['is_pinned'])): ?>
                             <form action="/admin/topic/unpin" method="POST" class="d-inline">
+                                <?php $this->csrfField(); ?>
                                 <input type="hidden" name="id" value="<?= $topic['id'] ?>">
                                 <button type="submit" class="btn btn-outline-warning" title="Откачи">📌 Откачи</button>
                             </form>
                         <?php else: ?>
                             <form action="/admin/topic/pin" method="POST" class="d-inline">
+                                <?php $this->csrfField(); ?>
                                 <input type="hidden" name="id" value="<?= $topic['id'] ?>">
                                 <button type="submit" class="btn btn-outline-secondary" title="Закачи">📌 Закачи</button>
                             </form>
@@ -63,6 +65,7 @@
                         <!-- Delete -->
                         <form action="/admin/topic/delete" method="POST" class="d-inline"
                             onsubmit="return confirm('Сигурни ли сте, че искате да изтриете тази тема?')">
+                            <?php $this->csrfField(); ?>
                             <input type="hidden" name="id" value="<?= $topic['id'] ?>">
                             <button type="submit" class="btn btn-outline-danger" title="Изтрий">🗑️</button>
                         </form>

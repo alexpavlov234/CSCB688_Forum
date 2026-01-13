@@ -10,6 +10,7 @@
 
 <h2>Създаване на нова тема в "<?= htmlspecialchars($category['title']) ?>"</h2>
 <form action="/topic/create" method="POST">
+    <?php $this->csrfField(); ?>
     <input type="hidden" name="category_id" value="<?= $category['id'] ?>">
     <div class="mb-3">
         <label>Заглавие</label>

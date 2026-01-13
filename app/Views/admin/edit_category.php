@@ -6,6 +6,7 @@
             <div class="card-header bg-warning text-dark">Редактиране на категория</div>
             <div class="card-body">
                 <form action="/admin/category/update" method="POST">
+                    <?php $this->csrfField(); ?>
                     <input type="hidden" name="id" value="<?= $category['id'] ?>">
 
                     <div class="mb-3">

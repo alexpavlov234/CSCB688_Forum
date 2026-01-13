@@ -18,7 +18,7 @@ $router->get('/login', [AuthController::class, 'login']);
 $router->post('/login', [AuthController::class, 'handleLogin']);
 $router->get('/register', [AuthController::class, 'register']);
 $router->post('/register', [AuthController::class, 'handleRegister']);
-$router->get('/logout', [AuthController::class, 'logout']);
+$router->post('/logout', [AuthController::class, 'logout']);
 
 $router->get('/profile', [UserController::class, 'profile']);
 $router->get('/profile/edit', [UserController::class, 'edit']);

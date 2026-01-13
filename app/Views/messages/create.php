@@ -12,6 +12,7 @@
                 <?php endif; ?>
 
                 <form action="/messages/store" method="POST">
+                    <?php $this->csrfField(); ?>
                     <div class="mb-3">
                         <label class="form-label">Получател (Потребителско име)</label>
                         <input type="text" name="username" class="form-control"

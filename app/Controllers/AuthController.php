@@ -2,12 +2,15 @@
 namespace App\Controllers;
 use App\Models\User;
 
-class AuthController extends BaseController {
-    public function login() {
+class AuthController extends BaseController
+{
+    public function login()
+    {
         $this->view('auth/login');
     }
 
-    public function handleLogin() {
+    public function handleLogin()
+    {
         $email = $_POST['email'] ?? '';
         $password = $_POST['password'] ?? '';
 
@@ -15,6 +18,11 @@ class AuthController extends BaseController {
         $user = $userModel->findByEmail($email);
 
         if ($user && password_verify($password, $user['password'])) {
+            if ($user['is_blocked']) {
+                $this->view('auth/login', ['error' => 'Вашият акаунт е блокиран.']);
+                return;
+            }
+
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['username'] = $user['username'];
             $_SESSION['user_role'] = $user['role'];
@@ -24,11 +32,13 @@ class AuthController extends BaseController {
         }
     }
 
-    public function register() {
+    public function register()
+    {
         $this->view('auth/register');
     }
 
-    public function handleRegister() {
+    public function handleRegister()
+    {
         $username = $_POST['username'];
         $email = $_POST['email'];
         $password = $_POST['password'];
@@ -48,7 +58,8 @@ class AuthController extends BaseController {
         }
     }
 
-    public function logout() {
+    public function logout()
+    {
         session_destroy();
         $this->redirect('/');
     }

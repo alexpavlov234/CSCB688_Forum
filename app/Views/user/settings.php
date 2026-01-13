@@ -20,6 +20,7 @@
                 <?php endif; ?>
 
                 <form action="/profile/update" method="POST">
+                    <?php $this->csrfField(); ?>
                     <div class="mb-4">
                         <h5 class="text-primary border-bottom pb-2">Лична информация</h5>
 

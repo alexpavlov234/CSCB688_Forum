@@ -3,6 +3,32 @@ namespace App\Controllers;
 
 class BaseController
 {
+    public function __construct()
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+        if (empty($_SESSION['csrf_token'])) {
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+        }
+
+        $this->verifyCsrf();
+    }
+
+    protected function csrfField()
+    {
+        echo '<input type="hidden" name="csrf_token" value="' . $_SESSION['csrf_token'] . '">';
+    }
+
+    protected function verifyCsrf()
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+                die('CSRF validation failed. Моля, презаредете страницата и опитайте отново.');
+            }
+        }
+    }
+
     protected function view($view, $data = [])
     {
         extract($data);

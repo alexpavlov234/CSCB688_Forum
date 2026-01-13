@@ -1,27 +1,28 @@
 <?php require_once __DIR__ . '/../layouts/header.php'; ?>
 
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card shadow-sm">
-                <div class="card-header bg-primary text-white">Вход</div>
-                <div class="card-body">
-                    <?php if (isset($error)): ?>
-                        <div class="alert alert-danger"><?= $error ?></div>
-                    <?php endif; ?>
-                    <form action="/login" method="POST">
-                        <div class="mb-3">
-                            <label>Имейл</label>
-                            <input type="email" name="email" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label>Парола</label>
-                            <input type="password" name="password" class="form-control" required>
-                        </div>
-                        <button type="submit" class="btn btn-primary w-100">Влез</button>
-                    </form>
-                </div>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">Вход</div>
+            <div class="card-body">
+                <?php if (isset($error)): ?>
+                    <div class="alert alert-danger"><?= $error ?></div>
+                <?php endif; ?>
+                <form action="/login" method="POST">
+                    <?php $this->csrfField(); ?>
+                    <div class="mb-3">
+                        <label>Имейл</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Парола</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Влез</button>
+                </form>
             </div>
         </div>
     </div>
+</div>
 
 <?php require_once __DIR__ . '/../layouts/footer.php'; ?>

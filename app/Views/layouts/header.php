@@ -6,12 +6,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Форум система</title>
     <link rel="stylesheet" href="/css/style.css">
-    <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <!-- jQuery (Required for Summernote) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <!-- Summernote CSS/JS -->
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+
     <script>
-        tinymce.init({
-            selector: '.rich-text',
-            plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
-            toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
+        $(document).ready(function() {
+            $('.rich-text').summernote({
+                placeholder: 'Напишете нещо...',
+                tabsize: 2,
+                height: 300,
+                toolbar: [
+                    ['style', ['style']],
+                    ['font', ['bold', 'underline', 'clear']],
+                    ['color', ['color']],
+                    ['para', ['ul', 'ol', 'paragraph']],
+                    ['table', ['table']],
+                    ['insert', ['link', 'picture', 'video']],
+                    ['view', ['fullscreen', 'codeview', 'help']]
+                ]
+            });
         });
     </script>
 </head>
@@ -45,7 +62,13 @@
                         <li class="nav-item">
                             <a class="nav-link" href="/profile/edit">Настройки</a>
                         </li>
-                        <li class="nav-item"><a class="nav-link" href="/logout">Изход</a></li>
+                        <li class="nav-item">
+                            <form action="/logout" method="POST" class="d-inline">
+                                <?php $this->csrfField(); ?>
+                                <button type="submit" class="nav-link btn btn-link"
+                                    style="text-decoration: none;">Изход</button>
+                            </form>
+                        </li>
                     <?php else: ?>
                         <li class="nav-item"><a class="nav-link" href="/login">Вход</a></li>
                         <li class="nav-item"><a class="nav-link" href="/register">Регистрация</a></li>

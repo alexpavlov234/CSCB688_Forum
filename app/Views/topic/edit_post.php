@@ -6,6 +6,7 @@
             <div class="card-header bg-primary text-white">Редактиране на пост</div>
             <div class="card-body">
                 <form action="/post/update" method="POST">
+                    <?php $this->csrfField(); ?>
                     <input type="hidden" name="id" value="<?= $post['id'] ?>">
 
                     <div class="mb-3">

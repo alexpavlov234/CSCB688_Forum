@@ -23,6 +23,7 @@
         <?php endif; ?>
         <?php if (isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'admin'): ?>
             <form action="/topic/lock" method="POST">
+                <?php $this->csrfField(); ?>
                 <input type="hidden" name="topic_id" value="<?= $topic['id'] ?>">
                 <button type="submit"
                     class="btn btn-danger btn-sm"><?= $topic['is_locked'] ? 'Отключи' : 'Заключи' ?></button>
@@ -59,6 +60,7 @@
                             <li><a class="dropdown-item" href="/post/edit?id=<?= $post['id'] ?>">Редактирай</a></li>
                             <li>
                                 <form action="/post/delete" method="POST" onsubmit="return confirm('Сигурни ли сте?')">
+                                    <?php $this->csrfField(); ?>
                                     <input type="hidden" name="id" value="<?= $post['id'] ?>">
                                     <button type="submit" class="dropdown-item text-danger">Изтрий</button>
                                 </form>
@@ -86,6 +88,7 @@
             <?php if (isset($_SESSION['user_id'])): ?>
                 <?php if ($isLiked): ?>
                     <form action="/post/unlike" method="POST" class="d-inline">
+                        <?php $this->csrfField(); ?>
                         <input type="hidden" name="post_id" value="<?= $post['id'] ?>">
                         <input type="hidden" name="topic_id" value="<?= $topic['id'] ?>">
                         <button type="submit" class="btn btn-primary btn-sm">
@@ -94,6 +97,7 @@
                     </form>
                 <?php else: ?>
                     <form action="/post/like" method="POST" class="d-inline">
+                        <?php $this->csrfField(); ?>
                         <input type="hidden" name="post_id" value="<?= $post['id'] ?>">
                         <input type="hidden" name="topic_id" value="<?= $topic['id'] ?>">
                         <button type="submit" class="btn btn-outline-primary btn-sm">
@@ -120,6 +124,7 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <form action="/post/report" method="POST">
+                        <?php $this->csrfField(); ?>
                         <div class="modal-header">
                             <h5 class="modal-title">Докладвай пост</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -173,6 +178,7 @@
         <div class="card-header">Добави отговор</div>
         <div class="card-body">
             <form action="/topic/reply" method="POST">
+                <?php $this->csrfField(); ?>
                 <input type="hidden" name="topic_id" value="<?= $topic['id'] ?>">
                 <div class="mb-3">
                     <textarea name="content" id="replyContent" class="form-control rich-text" rows="3" required></textarea>

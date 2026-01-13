@@ -54,10 +54,12 @@
                         <td>
                             <?php if ($report['status'] === 'pending'): ?>
                                 <form action="/admin/report/review" method="POST" class="d-inline">
+                                    <?php $this->csrfField(); ?>
                                     <input type="hidden" name="id" value="<?= $report['id'] ?>">
                                     <button type="submit" class="btn btn-success btn-sm">✓</button>
                                 </form>
                                 <form action="/admin/report/dismiss" method="POST" class="d-inline">
+                                    <?php $this->csrfField(); ?>
                                     <input type="hidden" name="id" value="<?= $report['id'] ?>">
                                     <button type="submit" class="btn btn-outline-secondary btn-sm">✗</button>
                                 </form>

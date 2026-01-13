@@ -6,6 +6,7 @@
             <div class="card-header bg-primary text-white">Редактиране на тема</div>
             <div class="card-body">
                 <form action="/topic/update" method="POST">
+                    <?php $this->csrfField(); ?>
                     <input type="hidden" name="id" value="<?= $topic['id'] ?>">
 
                     <div class="mb-3">
