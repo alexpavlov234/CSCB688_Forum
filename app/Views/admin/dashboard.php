@@ -2,26 +2,35 @@
 
     <div class="row mb-4">
         <div class="col-md-4">
-            <div class="card border-0 shadow-sm bg-primary text-white">
-                <div class="card-body text-center">
-                    <h5 class="card-title">Потребители</h5>
-                    <h2 class="display-4"><?= $stats['users'] ?></h2>
+            <div class="card border shadow-sm">
+                <div class="card-body text-center py-4">
+                    <div class="text-primary mb-2">
+                        <span class="material-symbols-outlined" style="font-size: 2rem;">group</span>
+                    </div>
+                    <h5 class="card-title text-muted mb-1">Потребители</h5>
+                    <h2 class="display-5 fw-bold"><?= $stats['users'] ?></h2>
                 </div>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card border-0 shadow-sm bg-success text-white">
-                <div class="card-body text-center">
-                    <h5 class="card-title">Теми</h5>
-                    <h2 class="display-4"><?= $stats['topics'] ?></h2>
+            <div class="card border shadow-sm">
+                <div class="card-body text-center py-4">
+                    <div class="text-success mb-2">
+                        <span class="material-symbols-outlined" style="font-size: 2rem;">topic</span>
+                    </div>
+                    <h5 class="card-title text-muted mb-1">Теми</h5>
+                    <h2 class="display-5 fw-bold"><?= $stats['topics'] ?></h2>
                 </div>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card border-0 shadow-sm bg-info text-white">
-                <div class="card-body text-center">
-                    <h5 class="card-title">Постове</h5>
-                    <h2 class="display-4"><?= $stats['posts'] ?></h2>
+            <div class="card border shadow-sm">
+                <div class="card-body text-center py-4">
+                    <div class="text-info mb-2">
+                        <span class="material-symbols-outlined" style="font-size: 2rem;">chat</span>
+                    </div>
+                    <h5 class="card-title text-muted mb-1">Постове</h5>
+                    <h2 class="display-5 fw-bold"><?= $stats['posts'] ?></h2>
                 </div>
             </div>
         </div>

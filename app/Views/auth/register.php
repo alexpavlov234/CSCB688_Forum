@@ -3,7 +3,9 @@
 <div class="row justify-content-center">
     <div class="col-md-6">
         <div class="card shadow-sm">
-            <div class="card-header bg-success text-white">Регистрация</div>
+            <div class="card-header bg-white border-bottom">
+                <h5 class="mb-0 text-primary">Регистрация</h5>
+            </div>
             <div class="card-body">
                 <?php if (isset($error)): ?>
                     <div class="alert alert-danger"><?= $error ?></div>
@@ -26,7 +28,7 @@
                         <label>Повторете паролата</label>
                         <input type="password" name="confirm_password" class="form-control" required>
                     </div>
-                    <button type="submit" class="btn btn-success w-100">Регистрирай се</button>
+                    <button type="submit" class="btn btn-primary w-100">Регистрирай се</button>
                 </form>
             </div>
         </div>

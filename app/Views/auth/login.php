@@ -3,7 +3,9 @@
 <div class="row justify-content-center">
     <div class="col-md-6">
         <div class="card shadow-sm">
-            <div class="card-header bg-primary text-white">Вход</div>
+            <div class="card-header bg-white border-bottom">
+                <h5 class="mb-0 text-primary">Вход</h5>
+            </div>
             <div class="card-body">
                 <?php if (isset($error)): ?>
                     <div class="alert alert-danger"><?= $error ?></div>
