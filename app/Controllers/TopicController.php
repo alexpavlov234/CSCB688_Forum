@@ -120,7 +120,18 @@ class TopicController extends BaseController
         }
 
         $postModel = new Post();
-        $postModel->create($topicId, $userId, $content);
+        $postId = $postModel->create($topicId, $userId, $content);
+
+        // Notify topic owner if it's not the same user
+        if ($topic['user_id'] != $userId) {
+            $notificationModel = new \App\Models\Notification();
+            $notificationModel->create(
+                $topic['user_id'],
+                'reply',
+                $topicId,
+                $_SESSION['username'] . ' отговори на вашата тема "' . mb_substr($topic['title'], 0, 30) . '..."'
+            );
+        }
 
         $this->redirect('/topic?id=' . $topicId);
     }
@@ -233,7 +244,19 @@ class TopicController extends BaseController
 
         if ($postId) {
             $postModel = new Post();
-            $postModel->like($postId, $_SESSION['user_id']);
+            if ($postModel->like($postId, $_SESSION['user_id'])) {
+                // Get post owner to notify
+                $post = $postModel->getById($postId);
+                if ($post && $post['user_id'] != $_SESSION['user_id']) {
+                    $notificationModel = new \App\Models\Notification();
+                    $notificationModel->create(
+                        $post['user_id'],
+                        'like',
+                        $topicId,
+                        $_SESSION['username'] . ' хареса вашия пост.'
+                    );
+                }
+            }
         }
 
         $this->redirect('/topic?id=' . $topicId);

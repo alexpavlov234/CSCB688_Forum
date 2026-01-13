@@ -175,7 +175,7 @@
             <form action="/topic/reply" method="POST">
                 <input type="hidden" name="topic_id" value="<?= $topic['id'] ?>">
                 <div class="mb-3">
-                    <textarea name="content" id="replyContent" class="form-control" rows="3" required></textarea>
+                    <textarea name="content" id="replyContent" class="form-control rich-text" rows="3" required></textarea>
                 </div>
                 <button type="submit" class="btn btn-primary">Изпрати</button>
             </form>

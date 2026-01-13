@@ -21,6 +21,13 @@ class User extends Model
         return $stmt->fetch();
     }
 
+    public function findByUsername($username)
+    {
+        $stmt = $this->db->prepare("SELECT * FROM users WHERE username = ?");
+        $stmt->execute([$username]);
+        return $stmt->fetch();
+    }
+
     public function getAll()
     {
         return $this->db->query("SELECT * FROM users ORDER BY created_at DESC")->fetchAll();

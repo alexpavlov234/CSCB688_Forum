@@ -16,7 +16,7 @@
 
                     <div class="mb-3">
                         <label for="content" class="form-label">Съдържание</label>
-                        <textarea name="content" id="content" class="form-control" rows="10"
+                        <textarea name="content" id="content" class="form-control rich-text" rows="10"
                             required><?= htmlspecialchars($post['content']) ?></textarea>
                     </div>
 

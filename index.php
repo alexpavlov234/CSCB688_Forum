@@ -71,4 +71,14 @@ $router->get('/admin/reports', [AdminController::class, 'reports']);
 $router->post('/admin/report/review', [AdminController::class, 'reviewReport']);
 $router->post('/admin/report/dismiss', [AdminController::class, 'dismissReport']);
 
+// Notifications
+$router->get('/notifications', [App\Controllers\NotificationController::class, 'index']);
+
+// Messages
+$router->get('/messages', [App\Controllers\MessageController::class, 'index']);
+$router->get('/messages/sent', [App\Controllers\MessageController::class, 'sent']);
+$router->get('/messages/create', [App\Controllers\MessageController::class, 'create']);
+$router->post('/messages/store', [App\Controllers\MessageController::class, 'store']);
+$router->get('/messages/show', [App\Controllers\MessageController::class, 'show']);
+
 $router->resolve();
