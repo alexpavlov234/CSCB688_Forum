@@ -5,9 +5,7 @@ use PDO;
 
 class User extends Model
 {
-    // Constructor removed as it is handled by parent
-
-    public function create($username, $email, $password)
+     public function create($username, $email, $password)
     {
         $hash = password_hash($password, PASSWORD_DEFAULT);
         $stmt = $this->db->prepare("INSERT INTO users (username, email, password) VALUES (?, ?, ?)");

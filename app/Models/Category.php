@@ -4,8 +4,6 @@ use App\Core\Model;
 
 class Category extends Model
 {
-    // Constructor removed as it is handled by parent
-
     public function getAll()
     {
         $sql = "SELECT c.*, 

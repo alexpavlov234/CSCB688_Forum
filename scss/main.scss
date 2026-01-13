@@ -1,62 +1,41 @@
-// ==========================================================================
-// Bootstrap Variable Overrides
-// Дефинираме тези ПРЕДИ импорта на Bootstrap, за да ги презапише
-// ==========================================================================
-
-// Цветова схема
 $primary: #4a5568;
 $secondary: #718096;
 $success: #48bb78;
 $danger: #c53030;
 $light: #f7fafc;
 
-// Border Radius
 $border-radius: 0.25rem;
 $border-radius-lg: 0.35rem;
 $border-radius-sm: 0.15rem;
 
-// Body
 $body-bg: #e2e8f0;
 $body-color: #2d3748;
 $font-family-sans-serif: 'Arial', 'Helvetica', sans-serif;
 
-// Spacer - влияе на utility класовете mb-*, mt-* и др.
 $spacer: 1rem;
 
-// Card
 $card-border-color: #cbd5e0;
 $card-cap-bg: $light;
 
-// List group
 $list-group-border-color: #cbd5e0;
 $list-group-hover-bg: #edf2f7;
 
-// Breadcrumb
 $breadcrumb-bg: $light;
 $breadcrumb-padding-y: 0.5rem;
 $breadcrumb-padding-x: 0.75rem;
 
-// ==========================================================================
-// Bootstrap Import
-// ==========================================================================
 @import "../node_modules/bootstrap/scss/bootstrap";
-
-// ==========================================================================
-// Custom Styles (само неща, които Bootstrap не покрива с променливи)
-// ==========================================================================
 
 body {
   font-size: 0.9rem;
   line-height: 1.4;
 }
 
-// Main content area
 .main-content {
   min-height: 80vh;
   padding-top: 1rem;
 }
 
-// Navbar customizations
 .navbar {
   .navbar-brand {
     font-size: 1.1rem;
@@ -68,7 +47,6 @@ body {
   }
 }
 
-// Card adjustments (само неща, които не се контролират от променливи)
 .card {
   box-shadow: none;
 
@@ -78,7 +56,6 @@ body {
   }
 }
 
-// List group item adjustments
 .list-group-item {
   h5 {
     font-size: 1rem;
@@ -91,13 +68,11 @@ body {
   }
 }
 
-// Button adjustments
 .btn {
   font-size: 0.875rem;
   font-weight: normal;
 }
 
-// Breadcrumb styling (Bootstrap 5 не прилага bg по подразбиране)
 .breadcrumb {
   font-size: 0.85rem;
   background-color: $light;
@@ -106,28 +81,23 @@ body {
   margin-bottom: 1rem;
 }
 
-// Alert adjustments
 .alert {
   font-size: 0.9rem;
 }
 
-// Badge adjustments
 .badge {
   font-size: 0.75rem;
 }
 
-// Footer
 footer {
   font-size: 0.85rem;
 }
 
-// Form adjustments
 .form-control,
 .form-select {
   font-size: 0.9rem;
 }
 
-// Heading sizes
 h1 {
   font-size: 1.75rem;
 }

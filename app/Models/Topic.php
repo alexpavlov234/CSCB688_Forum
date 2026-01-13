@@ -4,8 +4,6 @@ use App\Core\Model;
 
 class Topic extends Model
 {
-    // Constructor removed as it is handled by parent
-
     public function getByCategoryId($categoryId)
     {
         $sql = "SELECT t.*, u.username, 
@@ -88,8 +86,6 @@ class Topic extends Model
         return $this->db->query("SELECT COUNT(*) FROM topics")->fetchColumn();
     }
 
-    // === PIN FUNCTIONALITY ===
-
     public function pin($id)
     {
         $stmt = $this->db->prepare("UPDATE topics SET is_pinned = 1 WHERE id = ?");
@@ -101,8 +97,6 @@ class Topic extends Model
         $stmt = $this->db->prepare("UPDATE topics SET is_pinned = 0 WHERE id = ?");
         return $stmt->execute([$id]);
     }
-
-    // === VIEW COUNT FUNCTIONALITY ===
 
     public function incrementViewCount($id)
     {

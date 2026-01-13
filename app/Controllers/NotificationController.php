@@ -13,7 +13,6 @@ class NotificationController extends BaseController
         $notificationModel = new Notification();
         $notifications = $notificationModel->getUserNotifications($userId);
 
-        // Mark all as read when viewing
         $notificationModel->markAllAsRead($userId);
 
         $this->view('notifications/index', ['notifications' => $notifications]);

@@ -94,9 +94,7 @@ class TopicController extends BaseController
         $topicModel = new Topic();
         $postModel = new Post();
 
-        // 1. Създай тема
         $topicId = $topicModel->create($categoryId, $userId, $title);
-        // 2. Създай първия пост
         $postModel->create($topicId, $userId, $content);
 
         $this->redirect('/topic?id=' . $topicId);
@@ -111,7 +109,6 @@ class TopicController extends BaseController
         $content = $this->input('content');
         $userId = $_SESSION['user_id'];
 
-        // Проверка дали темата е заключена
         $topicModel = new Topic();
         $topic = $topicModel->getById($topicId);
 
@@ -122,7 +119,6 @@ class TopicController extends BaseController
         $postModel = new Post();
         $postId = $postModel->create($topicId, $userId, $content);
 
-        // Notify topic owner if it's not the same user
         if ($topic['user_id'] != $userId) {
             $notificationModel = new \App\Models\Notification();
             $notificationModel->create(
@@ -195,8 +191,6 @@ class TopicController extends BaseController
 
         $postModel->delete($id);
 
-        // Ако е бил единственият пост в темата, темата ще е празна. 
-        // В реална система може да искаме да изтрием темата.
         $this->redirect('/topic?id=' . $post['topic_id']);
     }
 
@@ -232,8 +226,6 @@ class TopicController extends BaseController
         $this->redirect('/topic?id=' . $id);
     }
 
-    // === POST LIKES ===
-
     public function likePost()
     {
         if (!$this->isLoggedIn())
@@ -245,7 +237,6 @@ class TopicController extends BaseController
         if ($postId) {
             $postModel = new Post();
             if ($postModel->like($postId, $_SESSION['user_id'])) {
-                // Get post owner to notify
                 $post = $postModel->getById($postId);
                 if ($post && $post['user_id'] != $_SESSION['user_id']) {
                     $notificationModel = new \App\Models\Notification();

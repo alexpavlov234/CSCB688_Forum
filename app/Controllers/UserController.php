@@ -60,14 +60,13 @@ class UserController extends BaseController
 
         $userModel = new User();
 
-        // Basic validation
+
         if (empty($username) || empty($email)) {
             $user = $userModel->getById($userId);
             $this->view('user/settings', ['user' => $user, 'error' => 'Полетата Потребителско име и Имейл са задължителни.']);
             return;
         }
 
-        // Handle password update
         if (!empty($password)) {
             if ($password !== $confirmPassword) {
                 $user = $userModel->getById($userId);
@@ -78,10 +77,10 @@ class UserController extends BaseController
             $userModel->updatePassword($userId, $hash);
         }
 
-        // Update profile info
+
         try {
             $userModel->updateProfile($userId, $username, $email, $signature);
-            // Update session if username changed
+
             $_SESSION['username'] = $username;
 
             $user = $userModel->getById($userId);

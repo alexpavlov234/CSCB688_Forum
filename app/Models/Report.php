@@ -5,7 +5,6 @@ use PDO;
 
 class Report extends Model
 {
-    // Constructor removed as it is handled by parent
 
     public function create($reporterId, $postId, $reportedUserId, $reason)
     {

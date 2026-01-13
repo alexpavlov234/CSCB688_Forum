@@ -23,7 +23,7 @@
                         <input type="password" name="password" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label>Повтори Парола</label>
+                        <label>Повторете паролата</label>
                         <input type="password" name="confirm_password" class="form-control" required>
                     </div>
                     <button type="submit" class="btn btn-success w-100">Регистрирай се</button>

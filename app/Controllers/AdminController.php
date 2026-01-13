@@ -41,8 +41,6 @@ class AdminController extends BaseController
         $this->view('admin/dashboard', ['stats' => $stats]);
     }
 
-    // --- Категории ---
-
     public function categories()
     {
         $catModel = new Category();
@@ -122,8 +120,6 @@ class AdminController extends BaseController
         $userModel->changeRole($userId, $role);
         $this->redirect('/admin/users');
     }
-
-    // --- Теми ---
 
     public function topics()
     {
