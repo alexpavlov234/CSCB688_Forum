@@ -3,41 +3,55 @@ namespace App\Models;
 use App\Config\Database;
 use PDO;
 
-class User {
+class User
+{
     private $db;
 
-    public function __construct() {
+    public function __construct()
+    {
         $this->db = Database::getInstance();
     }
 
-    public function create($username, $email, $password) {
+    public function create($username, $email, $password)
+    {
         $hash = password_hash($password, PASSWORD_DEFAULT);
         $stmt = $this->db->prepare("INSERT INTO users (username, email, password) VALUES (?, ?, ?)");
         return $stmt->execute([$username, $email, $hash]);
     }
 
-    public function findByEmail($email) {
+    public function findByEmail($email)
+    {
         $stmt = $this->db->prepare("SELECT * FROM users WHERE email = ?");
         $stmt->execute([$email]);
         return $stmt->fetch();
     }
 
-    public function getAll() {
+    public function getAll()
+    {
         return $this->db->query("SELECT * FROM users ORDER BY created_at DESC")->fetchAll();
     }
 
-    public function toggleBlock($id, $status) {
+    public function toggleBlock($id, $status)
+    {
         $stmt = $this->db->prepare("UPDATE users SET is_blocked = ? WHERE id = ? AND role != 'admin'");
         return $stmt->execute([$status, $id]);
     }
 
-    public function getById($id) {
-        $stmt = $this->db->prepare("SELECT id, username, email, role, avatar, created_at, is_blocked FROM users WHERE id = ?");
+    public function getById($id)
+    {
+        $stmt = $this->db->prepare("SELECT id, username, email, role, avatar, signature, created_at, is_blocked FROM users WHERE id = ?");
         $stmt->execute([$id]);
         return $stmt->fetch();
     }
 
-    public function getUserStats($userId) {
+    public function updateSignature($id, $signature)
+    {
+        $stmt = $this->db->prepare("UPDATE users SET signature = ? WHERE id = ?");
+        return $stmt->execute([$signature, $id]);
+    }
+
+    public function getUserStats($userId)
+    {
         $stmt = $this->db->prepare("
             SELECT 
                 (SELECT COUNT(*) FROM topics WHERE user_id = ?) as topics_count,
@@ -47,7 +61,8 @@ class User {
         return $stmt->fetch();
     }
 
-    public function getRecentPosts($userId, $limit = 5) {
+    public function getRecentPosts($userId, $limit = 5)
+    {
         $stmt = $this->db->prepare("
             SELECT p.*, t.title as topic_title 
             FROM posts p 
@@ -62,11 +77,13 @@ class User {
         return $stmt->fetchAll();
     }
 
-    public function getTotalCount() {
+    public function getTotalCount()
+    {
         return $this->db->query("SELECT COUNT(*) FROM users")->fetchColumn();
     }
 
-    public function changeRole($id, $role) {
+    public function changeRole($id, $role)
+    {
         $stmt = $this->db->prepare("UPDATE users SET role = ? WHERE id = ?");
         return $stmt->execute([$role, $id]);
     }

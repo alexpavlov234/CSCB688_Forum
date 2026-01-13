@@ -1,6 +1,7 @@
 <?php
 namespace App\Models;
 use App\Config\Database;
+use PDO;
 
 class Post {
     private $db;
@@ -10,7 +11,8 @@ class Post {
     }
 
     public function getByTopicId($topicId) {
-        $sql = "SELECT p.*, u.username, u.avatar, u.role 
+        $sql = "SELECT p.*, u.username, u.avatar, u.role, u.signature,
+                (SELECT COUNT(*) FROM post_likes WHERE post_id = p.id) as like_count
                 FROM posts p
                 JOIN users u ON p.user_id = u.id
                 WHERE p.topic_id = ?
@@ -32,7 +34,7 @@ class Post {
     }
 
     public function update($id, $content) {
-        $stmt = $this->db->prepare("UPDATE posts SET content = ? WHERE id = ?");
+        $stmt = $this->db->prepare("UPDATE posts SET content = ?, updated_at = NOW() WHERE id = ?");
         return $stmt->execute([$content, $id]);
     }
 
@@ -43,5 +45,39 @@ class Post {
 
     public function getTotalCount() {
         return $this->db->query("SELECT COUNT(*) FROM posts")->fetchColumn();
+    }
+
+    // === LIKES FUNCTIONALITY ===
+
+    public function like($postId, $userId) {
+        $stmt = $this->db->prepare("INSERT IGNORE INTO post_likes (post_id, user_id) VALUES (?, ?)");
+        return $stmt->execute([$postId, $userId]);
+    }
+
+    public function unlike($postId, $userId) {
+        $stmt = $this->db->prepare("DELETE FROM post_likes WHERE post_id = ? AND user_id = ?");
+        return $stmt->execute([$postId, $userId]);
+    }
+
+    public function getLikeCount($postId) {
+        $stmt = $this->db->prepare("SELECT COUNT(*) FROM post_likes WHERE post_id = ?");
+        $stmt->execute([$postId]);
+        return $stmt->fetchColumn();
+    }
+
+    public function isLikedByUser($postId, $userId) {
+        $stmt = $this->db->prepare("SELECT COUNT(*) FROM post_likes WHERE post_id = ? AND user_id = ?");
+        $stmt->execute([$postId, $userId]);
+        return $stmt->fetchColumn() > 0;
+    }
+
+    public function getLikedPostIds($topicId, $userId) {
+        $stmt = $this->db->prepare("
+            SELECT pl.post_id FROM post_likes pl
+            JOIN posts p ON pl.post_id = p.id
+            WHERE p.topic_id = ? AND pl.user_id = ?
+        ");
+        $stmt->execute([$topicId, $userId]);
+        return array_column($stmt->fetchAll(), 'post_id');
     }
 }

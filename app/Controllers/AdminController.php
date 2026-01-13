@@ -6,18 +6,21 @@ use App\Models\User;
 use App\Models\Topic;
 use App\Models\Post;
 
-class AdminController extends BaseController {
+class AdminController extends BaseController
+{
 
-    private function ensureAdmin() {
+    private function ensureAdmin()
+    {
         if (!$this->isAdmin()) {
             $this->redirect('/');
             exit;
         }
     }
 
-    public function index() {
+    public function index()
+    {
         $this->ensureAdmin();
-        
+
         $userModel = new User();
         $topicModel = new Topic();
         $postModel = new Post();
@@ -33,23 +36,27 @@ class AdminController extends BaseController {
 
     // --- Категории ---
 
-    public function categories() {
+    public function categories()
+    {
         $this->ensureAdmin();
         $catModel = new Category();
         $this->view('admin/categories', ['categories' => $catModel->getAll()]);
     }
 
-    public function editCategory() {
+    public function editCategory()
+    {
         $this->ensureAdmin();
         $id = $_GET['id'] ?? null;
-        if (!$id) $this->redirect('/admin/categories');
+        if (!$id)
+            $this->redirect('/admin/categories');
 
         $catModel = new Category();
         $category = $catModel->getById($id);
         $this->view('admin/edit_category', ['category' => $category]);
     }
 
-    public function updateCategory() {
+    public function updateCategory()
+    {
         $this->ensureAdmin();
         $id = $_POST['id'];
         $title = $_POST['title'];
@@ -61,7 +68,8 @@ class AdminController extends BaseController {
         $this->redirect('/admin/categories');
     }
 
-    public function storeCategory() {
+    public function storeCategory()
+    {
         $this->ensureAdmin();
         $title = $_POST['title'];
         $description = $_POST['description'];
@@ -72,7 +80,8 @@ class AdminController extends BaseController {
         $this->redirect('/admin/categories');
     }
 
-    public function deleteCategory() {
+    public function deleteCategory()
+    {
         $this->ensureAdmin();
         $id = $_POST['id'];
         $catModel = new Category();
@@ -82,13 +91,15 @@ class AdminController extends BaseController {
 
     // --- Потребители ---
 
-    public function users() {
+    public function users()
+    {
         $this->ensureAdmin();
         $userModel = new User();
         $this->view('admin/users', ['users' => $userModel->getAll()]);
     }
 
-    public function blockUser() {
+    public function blockUser()
+    {
         $this->ensureAdmin();
         $userId = $_POST['user_id'];
         $status = isset($_POST['unblock']) ? 0 : 1;
@@ -97,11 +108,12 @@ class AdminController extends BaseController {
         $this->redirect('/admin/users');
     }
 
-    public function changeRole() {
+    public function changeRole()
+    {
         $this->ensureAdmin();
         $userId = $_POST['user_id'];
         $role = $_POST['role'];
-        
+
         if ($userId == $_SESSION['user_id']) {
             $this->redirect('/admin/users');
         }
@@ -113,17 +125,37 @@ class AdminController extends BaseController {
 
     // --- Теми ---
 
-    public function topics() {
+    public function topics()
+    {
         $this->ensureAdmin();
         $topicModel = new Topic();
         $this->view('admin/topics', ['topics' => $topicModel->getAllAdmin()]);
     }
 
-    public function deleteTopic() {
+    public function deleteTopic()
+    {
         $this->ensureAdmin();
         $id = $_POST['id'];
         $topicModel = new Topic();
         $topicModel->delete($id);
+        $this->redirect('/admin/topics');
+    }
+
+    public function pinTopic()
+    {
+        $this->ensureAdmin();
+        $id = $_POST['id'];
+        $topicModel = new Topic();
+        $topicModel->pin($id);
+        $this->redirect('/admin/topics');
+    }
+
+    public function unpinTopic()
+    {
+        $this->ensureAdmin();
+        $id = $_POST['id'];
+        $topicModel = new Topic();
+        $topicModel->unpin($id);
         $this->redirect('/admin/topics');
     }
 }

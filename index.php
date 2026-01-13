@@ -5,10 +5,12 @@ spl_autoload_register(function ($class) {
     $prefix = 'App\\';
     $base_dir = __DIR__ . '/app/';
     $len = strlen($prefix);
-    if (strncmp($prefix, $class, $len) !== 0) return;
+    if (strncmp($prefix, $class, $len) !== 0)
+        return;
     $relative_class = substr($class, $len);
     $file = $base_dir . str_replace('\\', '/', $relative_class) . '.php';
-    if (file_exists($file)) require $file;
+    if (file_exists($file))
+        require $file;
 });
 
 use App\Core\Router;
@@ -64,5 +66,11 @@ $router->post('/admin/user/role', [AdminController::class, 'changeRole']);
 // Теми
 $router->get('/admin/topics', [AdminController::class, 'topics']);
 $router->post('/admin/topic/delete', [AdminController::class, 'deleteTopic']);
+$router->post('/admin/topic/pin', [AdminController::class, 'pinTopic']);
+$router->post('/admin/topic/unpin', [AdminController::class, 'unpinTopic']);
+
+// Post likes
+$router->post('/post/like', [TopicController::class, 'likePost']);
+$router->post('/post/unlike', [TopicController::class, 'unlikePost']);
 
 $router->resolve();

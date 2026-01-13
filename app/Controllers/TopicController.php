@@ -4,11 +4,14 @@ use App\Models\Topic;
 use App\Models\Category;
 use App\Models\Post;
 
-class TopicController extends BaseController {
+class TopicController extends BaseController
+{
 
-    public function index() {
+    public function index()
+    {
         $categoryId = $_GET['id'] ?? null;
-        if (!$categoryId) $this->redirect('/');
+        if (!$categoryId)
+            $this->redirect('/');
 
         $categoryModel = new Category();
         $topicModel = new Topic();
@@ -19,24 +22,38 @@ class TopicController extends BaseController {
         $this->view('topic/index', ['category' => $category, 'topics' => $topics]);
     }
 
-    public function show() {
+    public function show()
+    {
         $topicId = $_GET['id'] ?? null;
-        if (!$topicId) $this->redirect('/');
+        if (!$topicId)
+            $this->redirect('/');
 
         $topicModel = new Topic();
         $postModel = new Post();
 
+        // Increment view count
+        $topicModel->incrementViewCount($topicId);
+
         $topic = $topicModel->getById($topicId);
         $posts = $postModel->getByTopicId($topicId);
 
-        $this->view('topic/show', ['topic' => $topic, 'posts' => $posts]);
+        // Get liked post IDs for current user
+        $likedPostIds = [];
+        if ($this->isLoggedIn()) {
+            $likedPostIds = $postModel->getLikedPostIds($topicId, $_SESSION['user_id']);
+        }
+
+        $this->view('topic/show', ['topic' => $topic, 'posts' => $posts, 'likedPostIds' => $likedPostIds]);
     }
 
-    public function create() {
-        if (!$this->isLoggedIn()) $this->redirect('/login');
+    public function create()
+    {
+        if (!$this->isLoggedIn())
+            $this->redirect('/login');
 
         $categoryId = $_GET['category_id'] ?? null;
-        if (!$categoryId) $this->redirect('/');
+        if (!$categoryId)
+            $this->redirect('/');
 
         $categoryModel = new Category();
         $category = $categoryModel->getById($categoryId);
@@ -44,8 +61,10 @@ class TopicController extends BaseController {
         $this->view('topic/create', ['category' => $category]);
     }
 
-    public function store() {
-        if (!$this->isLoggedIn()) $this->redirect('/login');
+    public function store()
+    {
+        if (!$this->isLoggedIn())
+            $this->redirect('/login');
 
         $categoryId = $_POST['category_id'];
         $title = $_POST['title'];
@@ -63,8 +82,10 @@ class TopicController extends BaseController {
         $this->redirect('/topic?id=' . $topicId);
     }
 
-    public function storeReply() {
-        if (!$this->isLoggedIn()) $this->redirect('/login');
+    public function storeReply()
+    {
+        if (!$this->isLoggedIn())
+            $this->redirect('/login');
 
         $topicId = $_POST['topic_id'];
         $content = $_POST['content'];
@@ -84,8 +105,10 @@ class TopicController extends BaseController {
         $this->redirect('/topic?id=' . $topicId);
     }
 
-    public function lock() {
-        if (!$this->isAdmin()) die('Нямате права.');
+    public function lock()
+    {
+        if (!$this->isAdmin())
+            die('Нямате права.');
         $topicId = $_POST['topic_id'];
 
         $topicModel = new Topic();
@@ -93,9 +116,11 @@ class TopicController extends BaseController {
         $this->redirect('/topic?id=' . $topicId);
     }
 
-    public function editPost() {
+    public function editPost()
+    {
         $id = $_GET['id'] ?? null;
-        if (!$id) $this->redirect('/');
+        if (!$id)
+            $this->redirect('/');
 
         $postModel = new Post();
         $post = $postModel->getById($id);
@@ -110,7 +135,8 @@ class TopicController extends BaseController {
         $this->view('topic/edit_post', ['post' => $post, 'topic' => $topic]);
     }
 
-    public function updatePost() {
+    public function updatePost()
+    {
         $id = $_POST['id'] ?? null;
         $content = $_POST['content'] ?? '';
 
@@ -125,7 +151,8 @@ class TopicController extends BaseController {
         $this->redirect('/topic?id=' . $post['topic_id']);
     }
 
-    public function deletePost() {
+    public function deletePost()
+    {
         $id = $_POST['id'] ?? null;
 
         $postModel = new Post();
@@ -142,9 +169,11 @@ class TopicController extends BaseController {
         $this->redirect('/topic?id=' . $post['topic_id']);
     }
 
-    public function edit() {
+    public function edit()
+    {
         $id = $_GET['id'] ?? null;
-        if (!$id) $this->redirect('/');
+        if (!$id)
+            $this->redirect('/');
 
         $topicModel = new Topic();
         $topic = $topicModel->getById($id);
@@ -156,7 +185,8 @@ class TopicController extends BaseController {
         $this->view('topic/edit', ['topic' => $topic]);
     }
 
-    public function update() {
+    public function update()
+    {
         $id = $_POST['id'] ?? null;
         $title = $_POST['title'] ?? '';
 
@@ -169,5 +199,39 @@ class TopicController extends BaseController {
 
         $topicModel->update($id, $title);
         $this->redirect('/topic?id=' . $id);
+    }
+
+    // === POST LIKES ===
+
+    public function likePost()
+    {
+        if (!$this->isLoggedIn())
+            $this->redirect('/login');
+
+        $postId = $_POST['post_id'] ?? null;
+        $topicId = $_POST['topic_id'] ?? null;
+
+        if ($postId) {
+            $postModel = new Post();
+            $postModel->like($postId, $_SESSION['user_id']);
+        }
+
+        $this->redirect('/topic?id=' . $topicId);
+    }
+
+    public function unlikePost()
+    {
+        if (!$this->isLoggedIn())
+            $this->redirect('/login');
+
+        $postId = $_POST['post_id'] ?? null;
+        $topicId = $_POST['topic_id'] ?? null;
+
+        if ($postId) {
+            $postModel = new Post();
+            $postModel->unlike($postId, $_SESSION['user_id']);
+        }
+
+        $this->redirect('/topic?id=' . $topicId);
     }
 }
