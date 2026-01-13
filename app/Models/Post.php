@@ -5,7 +5,6 @@ use PDO;
 
 class Post extends Model
 {
-    // Constructor removed as it is handled by parent
 
     public function getByTopicId($topicId)
     {
@@ -49,8 +48,6 @@ class Post extends Model
     {
         return $this->db->query("SELECT COUNT(*) FROM posts")->fetchColumn();
     }
-
-    // === LIKES FUNCTIONALITY ===
 
     public function like($postId, $userId)
     {
