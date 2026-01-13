@@ -39,7 +39,7 @@ class User extends Model
 
     public function getById($id)
     {
-        $stmt = $this->db->prepare("SELECT id, username, email, role, avatar, signature, created_at, is_blocked FROM users WHERE id = ?");
+        $stmt = $this->db->prepare("SELECT id, username, email, role, signature, created_at, is_blocked FROM users WHERE id = ?");
         $stmt->execute([$id]);
         return $stmt->fetch();
     }

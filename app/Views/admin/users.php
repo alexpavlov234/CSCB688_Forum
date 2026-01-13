@@ -34,15 +34,15 @@
                             <td><?= htmlspecialchars($user['email']) ?></td>
                             <td>
                                 <span
-                                    class="badge rounded-pill bg-<?= $user['role'] === 'admin' ? 'danger' : 'info' ?> px-3">
+                                    class="badge rounded-pill bg-<?= $user['role'] === 'admin' ? 'dark' : 'secondary' ?> px-3">
                                     <?= $user['role'] === 'admin' ? 'Администратор' : 'Потребител' ?>
                                 </span>
                             </td>
                             <td>
                                 <?php if ($user['is_blocked']): ?>
-                                    <span class="badge bg-secondary">Блокиран</span>
+                                    <span class="badge bg-dark">Блокиран</span>
                                 <?php else: ?>
-                                    <span class="badge bg-success">Активен</span>
+                                    <span class="badge bg-light text-dark border">Активен</span>
                                 <?php endif; ?>
                             </td>
                             <td class="text-end pe-4">
@@ -65,9 +65,9 @@
                                             <input type="hidden" name="user_id" value="<?= $user['id'] ?>">
                                             <?php if ($user['is_blocked']): ?>
                                                 <input type="hidden" name="unblock" value="1">
-                                                <button class="btn btn-sm btn-outline-success">Отблокирай</button>
+                                                <button class="btn btn-sm btn-outline-secondary">Отблокирай</button>
                                             <?php else: ?>
-                                                <button class="btn btn-sm btn-outline-warning">Блокирай</button>
+                                                <button class="btn btn-sm btn-outline-dark">Блокирай</button>
                                             <?php endif; ?>
                                         </form>
                                     <?php else: ?>

@@ -8,7 +8,7 @@ class Post extends Model
 
     public function getByTopicId($topicId)
     {
-        $sql = "SELECT p.*, u.username, u.avatar, u.role, u.signature,
+        $sql = "SELECT p.*, u.username, u.role, u.signature,
                 (SELECT COUNT(*) FROM post_likes WHERE post_id = p.id) as like_count
                 FROM posts p
                 JOIN users u ON p.user_id = u.id
@@ -89,7 +89,7 @@ class Post extends Model
     public function getByTopicIdPaginated($topicId, $page = 1, $perPage = 15)
     {
         $offset = ($page - 1) * $perPage;
-        $sql = "SELECT p.*, u.username, u.avatar, u.role, u.signature,
+        $sql = "SELECT p.*, u.username, u.role, u.signature,
                 (SELECT COUNT(*) FROM post_likes WHERE post_id = p.id) as like_count
                 FROM posts p
                 JOIN users u ON p.user_id = u.id

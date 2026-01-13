@@ -3,7 +3,7 @@
 <div class="row justify-content-center">
     <div class="col-md-8">
         <div class="card shadow-sm">
-            <div class="card-header bg-warning text-dark">Редактиране на категория</div>
+            <div class="card-header bg-light border-bottom">Редактиране на категория</div>
             <div class="card-body">
                 <form action="/admin/category/update" method="POST">
                     <?php $this->csrfField(); ?>

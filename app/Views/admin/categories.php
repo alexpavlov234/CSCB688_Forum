@@ -11,7 +11,7 @@
     <div class="col-md-4 mb-4">
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-white py-3">
-                <h5 class="mb-0">Нова Категория</h5>
+                <h5 class="mb-0">Създаване на категория</h5>
             </div>
             <div class="card-body">
                 <form action="/admin/category/create" method="POST">
@@ -38,7 +38,7 @@
     <div class="col-md-8">
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-white py-3">
-                <h5 class="mb-0">Списък Категории</h5>
+                <h5 class="mb-0">Списък с категории</h5>
             </div>
             <div class="card-body p-0">
                 <table class="table table-hover align-middle mb-0">

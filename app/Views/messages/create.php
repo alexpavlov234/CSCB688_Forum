@@ -37,12 +37,10 @@
                         <textarea name="content" class="form-control rich-text" rows="8"
                             required><?= htmlspecialchars($content ?? '') ?></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary d-flex align-items-center gap-2">
-                        <span class="material-symbols-outlined">send</span> Изпрати
-                    </button>
-                    <a href="/messages" class="btn btn-secondary d-flex align-items-center gap-2">
-                        <span class="material-symbols-outlined">cancel</span> Отказ
-                    </a>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Изпрати</button>
+                        <a href="/messages" class="btn btn-outline-secondary">Отказ</a>
+                    </div>
                 </form>
             </div>
         </div>

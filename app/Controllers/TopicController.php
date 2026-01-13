@@ -45,7 +45,14 @@ class TopicController extends BaseController
         $topicModel = new Topic();
         $postModel = new Post();
 
-        $topicModel->incrementViewCount($topicId);
+        if (!isset($_SESSION['viewed_topics'])) {
+            $_SESSION['viewed_topics'] = [];
+        }
+
+        if (!in_array($topicId, $_SESSION['viewed_topics'])) {
+            $topicModel->incrementViewCount($topicId);
+            $_SESSION['viewed_topics'][] = $topicId;
+        }
 
         $topic = $topicModel->getById($topicId);
         $posts = $postModel->getByTopicIdPaginated($topicId, $page, $perPage);

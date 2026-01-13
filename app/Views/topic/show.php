@@ -12,9 +12,16 @@
 
 <div class="d-flex justify-content-between mb-3">
     <h3>
-        <?php if (!empty($topic['is_pinned'])): ?><span class="badge bg-warning text-dark me-2">📌
-                Закачена</span><?php endif; ?>
-        <?php if ($topic['is_locked']): ?>🔒 [Заключена] <?php endif; ?>
+        <?php if (!empty($topic['is_pinned'])): ?>
+            <span class="badge bg-warning text-dark d-inline-flex align-items-center gap-1 me-2">
+                <span class="material-symbols-outlined" style="font-size: 18px;">push_pin</span> Закачена
+            </span>
+        <?php endif; ?>
+        <?php if ($topic['is_locked']): ?>
+            <span class="badge bg-dark d-inline-flex align-items-center gap-1 me-2">
+                <span class="material-symbols-outlined" style="font-size: 18px;">lock</span> Заключена
+            </span>
+        <?php endif; ?>
         <?= htmlspecialchars($topic['title']) ?>
     </h3>
     <div class="d-flex gap-2">
@@ -32,25 +39,33 @@
     </div>
 </div>
 
-<!-- View Count -->
-<p class="text-muted small mb-3">
-    👁️ <?= number_format($topic['view_count'] ?? 0) ?> преглеждания
+<p class="text-muted small mb-3 d-flex align-items-center gap-1">
+    <span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+    <?= number_format($topic['view_count'] ?? 0) ?> преглеждания
 </p>
 
 <?php foreach ($posts as $post): ?>
     <?php $isLiked = in_array($post['id'], $likedPostIds ?? []); ?>
     <div class="card mb-3">
         <div class="card-header d-flex justify-content-between">
-            <span>
-                <strong><a
-                        href="/profile?id=<?= $post['user_id'] ?>"><?= htmlspecialchars($post['username']) ?></a></strong>
-                <span class="badge bg-secondary"><?= $post['role'] === 'admin' ? 'Администратор' : 'Потребител' ?></span>
+            <span class="d-flex align-items-center gap-2">
+                <div class="rounded-circle bg-secondary d-flex justify-content-center align-items-center"
+                    style="width: 40px; height: 40px; font-size: 1.2rem; color: white; font-weight: 600;">
+                    <?= strtoupper(substr($post['username'], 0, 1)) ?>
+                </div>
+                <div>
+                    <strong><a
+                            href="/profile?id=<?= $post['user_id'] ?>"><?= htmlspecialchars($post['username']) ?></a></strong>
+                    <span class="badge bg-secondary"><?= $post['role'] === 'admin' ? 'Администратор' : 'Потребител' ?></span>
+                </div>
             </span>
             <div class="d-flex align-items-center gap-3">
                 <span class="text-muted"><?= date('d.m.Y H:i', strtotime($post['created_at'])) ?></span>
                 <?php if (!empty($post['updated_at'])): ?>
-                    <span class="badge bg-info text-dark"
-                        title="Редактирано на <?= date('d.m.Y H:i', strtotime($post['updated_at'])) ?>">✏️ Редактирано</span>
+                    <span class="badge bg-info text-dark d-inline-flex align-items-center gap-1"
+                        title="Редактирано на <?= date('d.m.Y H:i', strtotime($post['updated_at'])) ?>">
+                        <span class="material-symbols-outlined" style="font-size: 14px;">edit</span> Редактирано
+                    </span>
                 <?php endif; ?>
                 <?php if ((isset($_SESSION['user_id']) && $_SESSION['user_id'] == $post['user_id']) || (isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'admin')): ?>
                     <div class="dropdown">
@@ -69,8 +84,10 @@
                     </div>
                 <?php endif; ?>
                 <?php if (isset($_SESSION['user_id']) && $_SESSION['user_id'] != $post['user_id']): ?>
-                    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
-                        data-bs-target="#reportModal<?= $post['id'] ?>">🚩</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger d-flex align-items-center" data-bs-toggle="modal"
+                        data-bs-target="#reportModal<?= $post['id'] ?>">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">flag</span>
+                    </button>
                 <?php endif; ?>
             </div>
         </div>
@@ -112,9 +129,9 @@
             <?php endif; ?>
 
             <?php if (isset($_SESSION['user_id']) && !$topic['is_locked']): ?>
-                <button type="button" class="btn btn-outline-secondary btn-sm"
+                <button type="button" class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1"
                     onclick="quotePost('<?= htmlspecialchars($post['username'], ENT_QUOTES) ?>', '<?= htmlspecialchars(addslashes($post['content']), ENT_QUOTES) ?>')">
-                    💬 Цитирай
+                    <span class="material-symbols-outlined" style="font-size: 16px;">format_quote</span> Цитирай
                 </button>
             <?php endif; ?>
         </div>

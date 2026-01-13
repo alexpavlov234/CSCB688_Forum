@@ -4,15 +4,10 @@
     <div class="col-md-4">
         <div class="card mb-4">
             <div class="card-body text-center">
-                <?php if ($user['avatar']): ?>
-                    <img src="<?= htmlspecialchars($user['avatar']) ?>" alt="Avatar" class="rounded-circle img-fluid mb-3"
-                        style="width: 150px; height: 150px; object-fit: cover;">
-                <?php else: ?>
-                    <div class="rounded-circle bg-secondary d-flex justify-content-center align-items-center mx-auto mb-3"
-                        style="width: 150px; height: 150px; font-size: 3rem; color: white;">
-                        <?= strtoupper(substr($user['username'], 0, 1)) ?>
-                    </div>
-                <?php endif; ?>
+                <div class="rounded-circle bg-secondary d-flex justify-content-center align-items-center mx-auto mb-3"
+                    style="width: 150px; height: 150px; font-size: 3rem; color: white;">
+                    <?= strtoupper(substr($user['username'], 0, 1)) ?>
+                </div>
 
                 <h3 class="card-title">
                     <?= htmlspecialchars($user['username']) ?>

@@ -23,15 +23,19 @@
                 class="list-group-item list-group-item-action<?= !empty($topic['is_pinned']) ? ' list-group-item-warning' : '' ?>">
                 <div class="d-flex w-100 justify-content-between align-items-start">
                     <div>
-                        <h5 class="mb-1">
-                            <?php if (!empty($topic['is_pinned'])): ?>📌<?php endif; ?>
-                            <?php if ($topic['is_locked']): ?>🔒<?php endif; ?>
+                        <h5 class="mb-1 d-flex align-items-center gap-2">
+                            <?php if (!empty($topic['is_pinned'])): ?>
+                                <span class="material-symbols-outlined text-warning" style="font-size: 18px;">push_pin</span>
+                            <?php endif; ?>
+                            <?php if ($topic['is_locked']): ?>
+                                <span class="material-symbols-outlined text-muted" style="font-size: 18px;">lock</span>
+                            <?php endif; ?>
                             <?= htmlspecialchars($topic['title']) ?>
                         </h5>
-                        <p class="mb-1 text-muted small">
+                        <p class="mb-1 text-muted small d-flex align-items-center gap-1">
                             Автор: <strong><?= htmlspecialchars($topic['username']) ?></strong>
                             &middot; Отговори: <?= $topic['reply_count'] ?>
-                            &middot; 👁️ <?= number_format($topic['view_count'] ?? 0) ?>
+                            &middot; <span class="material-symbols-outlined" style="font-size: 14px;">visibility</span> <?= number_format($topic['view_count'] ?? 0) ?>
                         </p>
                     </div>
                     <small class="text-muted">Последно:
