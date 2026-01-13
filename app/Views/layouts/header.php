@@ -73,9 +73,15 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link d-flex align-items-center gap-1" href="/notifications">
+                            <a class="nav-link d-flex align-items-center gap-1 position-relative" href="/notifications">
                                 <span class="material-symbols-outlined">notifications</span>
                                 Известия
+                                <?php if (!empty($unreadNotificationsCount) && $unreadNotificationsCount > 0): ?>
+                                    <span class="position-absolute start-100 translate-middle badge rounded-pill bg-danger" style="top: 10px; font-size: 0.6rem;">
+                                        <?= $unreadNotificationsCount ?>
+                                        <span class="visually-hidden">unread messages</span>
+                                    </span>
+                                <?php endif; ?>
                             </a>
                         </li>
                         

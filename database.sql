@@ -91,10 +91,12 @@ CREATE TABLE messages (
 );
 
 INSERT INTO users (username, email, password, role, signature) VALUES 
-('Админ', 'admin@forum.bg', '$2y$10$kErmutj93kJGsek2AXPpH.93GQy5Hzhr2dIVVZit8qOttGlxYE25.', 'admin', 'Главен администратор'), 
-('Иван', 'ivan@test.bg', '$2y$10$kErmutj93kJGsek2AXPpH.93GQy5Hzhr2dIVVZit8qOttGlxYE25.', 'user', 'Любител на технологиите'), 
-('Мария', 'maria@test.bg', '$2y$10$kErmutj93kJGsek2AXPpH.93GQy5Hzhr2dIVVZit8qOttGlxYE25.', 'user', 'Обичам да пътувам'), 
-('Георги', 'georgi@test.bg', '$2y$10$kErmutj93kJGsek2AXPpH.93GQy5Hzhr2dIVVZit8qOttGlxYE25.', 'user', 'Спортен ентусиаст');
+('admin', 'admin@forum.bg', '$2y$10$kErmutj93kJGsek2AXPpH.93GQy5Hzhr2dIVVZit8qOttGlxYE25.', 'admin', 'Главен администратор'), 
+('ivan', 'ivan@test.bg', '$2y$10$kErmutj93kJGsek2AXPpH.93GQy5Hzhr2dIVVZit8qOttGlxYE25.', 'user', 'Любител на технологиите'), 
+('maria', 'maria@test.bg', '$2y$10$kErmutj93kJGsek2AXPpH.93GQy5Hzhr2dIVVZit8qOttGlxYE25.', 'user', 'Обичам да пътувам'), 
+('georgi', 'georgi@test.bg', '$2y$10$kErmutj93kJGsek2AXPpH.93GQy5Hzhr2dIVVZit8qOttGlxYE25.', 'user', 'Спортен ентусиаст'),
+('petar', 'petar@test.bg', '$2y$10$kErmutj93kJGsek2AXPpH.93GQy5Hzhr2dIVVZit8qOttGlxYE25.', 'user', 'Киноман и геймър'),
+('elena', 'elena@test.bg', '$2y$10$kErmutj93kJGsek2AXPpH.93GQy5Hzhr2dIVVZit8qOttGlxYE25.', 'user', 'Фотография и изкуство');
 
 INSERT INTO categories (title, description, sort_order) VALUES 
 ('Общи дискусии', 'Място за всичко останало', 1), 
@@ -106,7 +108,9 @@ INSERT INTO topics (category_id, user_id, title, is_pinned, view_count) VALUES
 (1, 1, 'Добре дошли в нашия форум!', TRUE, 250), 
 (2, 2, 'PHP vs Node.js през 2026', FALSE, 145), 
 (4, 4, 'Как да започнем да бягаме сутрин?', FALSE, 89), 
-(3, 3, 'Кога е време за смяна на летни гуми?', FALSE, 112);
+(3, 3, 'Кога е време за смяна на летни гуми?', FALSE, 112),
+(2, 5, 'Най-добрият IDE за уеб разработка?', FALSE, 67),
+(1, 6, 'Любими дестинации в България', FALSE, 203);
 
 INSERT INTO posts (topic_id, user_id, content) VALUES 
 (1, 1, 'Здравейте всички! Радваме се да ви видим тук. Моля, спазвайте добрия тон.'), 
@@ -114,7 +118,22 @@ INSERT INTO posts (topic_id, user_id, content) VALUES
 (2, 2, 'Според мен PHP все още е лидер заради екосистемата си, но Node.js настига.'), 
 (2, 1, 'Зависи от проекта. За бързи API-та Node е супер, но за CMS PHP е незаменим.'), 
 (3, 4, 'Най-важното е да имате удобни обувки и да не прекалявате в началото.'), 
-(4, 3, 'Обикновено при температури над 7 градуса е безопасно да се върнат летните гуми.');
+(4, 3, 'Обикновено при температури над 7 градуса е безопасно да се върнат летните гуми.'),
+(5, 5, 'Напоследък ползвам VS Code, но много колеги хвалят PHPStorm. Какво мислите?'),
+(5, 2, 'PHPStorm е незаменим за големи проекти, но VS Code е по-лек и гъвкав.'),
+(6, 6, 'Препоръчвам горещо Родопите през пролетта, невероятно е!'),
+(6, 3, 'Аз пък обичам морето, но не през най-натоварения сезон.'),
+(1, 5, 'Хайде напред към нови успехи!');
 
-INSERT INTO notifications (user_id, type, reference_id, message, is_read) VALUES (2, 'reply', 1, 'Админ отговори на вашия коментар.', 0);
-INSERT INTO messages (sender_id, receiver_id, subject, content) VALUES (1, 2, 'Добре дошъл', 'Здравей, Иван! Радваме се, че се присъедини към нас.');
+INSERT INTO notifications (user_id, type, reference_id, message, is_read) VALUES 
+(2, 'reply', 1, 'admin отговори на вашия коментар.', 0),
+(5, 'reply', 5, 'ivan отговори в темата за IDE.', 0);
+
+INSERT INTO messages (sender_id, receiver_id, subject, content) VALUES 
+(1, 2, 'Добре дошъл', 'Здравей, ivan! Радваме се, че се присъедини към нас.'),
+(5, 2, 'Въпрос за VS Code', 'Здрасти, кои плъгини ползваш за PHP?');
+
+INSERT INTO reports (reporter_id, post_id, reported_user_id, reason, status) VALUES
+(2, 6, NULL, 'Некоректна информация за гумите.', 'pending'),
+(3, NULL, 5, 'Потребителят спами в други теми.', 'reviewed'),
+(1, 8, NULL, 'Реклама на платен софтуер.', 'dismissed');

@@ -31,18 +31,20 @@
                             'system' => 'text-warning',
                             default => 'text-muted'
                         };
+                        
+                        $link = match ($notification['type']) {
+                            'reply', 'like' => '/topic?id=' . $notification['reference_id'],
+                            default => '#'
+                        };
                         ?>
-                        <a href="#"
+                        <a href="<?= $link ?>"
                             class="list-group-item list-group-item-action d-flex gap-3 align-items-start <?= !$notification['is_read'] ? 'bg-light' : '' ?>"
                             aria-current="true">
                             <span class="material-symbols-outlined mt-1 <?= $iconColor ?>"><?= $icon ?></span>
                             <div class="w-100">
                                 <div class="d-flex w-100 justify-content-between align-items-center">
                                     <h6 class="mb-1">
-                                        <?= match ($notification['type']) {
-                                            'reply', 'like' => '<a href="/topic?id=' . $notification['reference_id'] . '" class="text-decoration-none text-dark fw-bold">' . htmlspecialchars($notification['message']) . '</a>',
-                                            default => htmlspecialchars($notification['message'])
-                                        } ?>
+                                        <?= htmlspecialchars($notification['message']) ?>
                                     </h6>
                                     <small class="text-muted d-flex align-items-center gap-1"
                                         style="min-width: 120px; justify-content: flex-end;">

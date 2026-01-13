@@ -214,14 +214,11 @@
     function quotePost(username, content) {
         const editor = $('#replyContent');
         if (editor.length) {
-            // Strip HTML tags from content for cleaner quote
             const cleanContent = content.replace(/<[^>]*>/g, '');
             const quote = '<blockquote><strong>' + username + ' написа:</strong><br>' + cleanContent + '</blockquote><p><br></p>';
             
-            // Use Summernote API to insert content
             editor.summernote('code', quote + editor.summernote('code'));
             
-            // Scroll to editor
             $('html, body').animate({
                 scrollTop: editor.closest('.card').offset().top - 100
             }, 500);

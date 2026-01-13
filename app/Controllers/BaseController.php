@@ -31,6 +31,11 @@ class BaseController
 
     protected function view($viewName, $data = [])
     {
+        if ($this->isLoggedIn()) {
+            $notificationModel = new \App\Models\Notification();
+            $data['unreadNotificationsCount'] = $notificationModel->getUnreadCount($_SESSION['user_id']);
+        }
+
         extract($data);
         require_once __DIR__ . '/../Views/' . $viewName . '.php';
     }
