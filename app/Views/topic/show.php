@@ -66,6 +66,10 @@
                         </ul>
                     </div>
                 <?php endif; ?>
+                <?php if (isset($_SESSION['user_id']) && $_SESSION['user_id'] != $post['user_id']): ?>
+                    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                        data-bs-target="#reportModal<?= $post['id'] ?>">🚩</button>
+                <?php endif; ?>
             </div>
         </div>
         <div class="card-body">
@@ -100,9 +104,69 @@
             <?php else: ?>
                 <span class="text-muted small">👍 <?= $post['like_count'] ?></span>
             <?php endif; ?>
+
+            <?php if (isset($_SESSION['user_id']) && !$topic['is_locked']): ?>
+                <button type="button" class="btn btn-outline-secondary btn-sm"
+                    onclick="quotePost('<?= htmlspecialchars($post['username'], ENT_QUOTES) ?>', '<?= htmlspecialchars(addslashes($post['content']), ENT_QUOTES) ?>')">
+                    💬 Цитирай
+                </button>
+            <?php endif; ?>
         </div>
     </div>
+
+    <!-- Report Modal -->
+    <?php if (isset($_SESSION['user_id']) && $_SESSION['user_id'] != $post['user_id']): ?>
+        <div class="modal fade" id="reportModal<?= $post['id'] ?>" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form action="/post/report" method="POST">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Докладвай пост</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" name="post_id" value="<?= $post['id'] ?>">
+                            <input type="hidden" name="topic_id" value="<?= $topic['id'] ?>">
+                            <div class="mb-3">
+                                <label class="form-label">Причина за докладване</label>
+                                <textarea name="reason" class="form-control" rows="3" required
+                                    placeholder="Опишете защо докладвате този пост..."></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отказ</button>
+                            <button type="submit" class="btn btn-danger">Докладвай</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    <?php endif; ?>
 <?php endforeach; ?>
+
+<?php if ($totalPages > 1): ?>
+    <nav class="mt-4 mb-4">
+        <ul class="pagination justify-content-center">
+            <?php if ($currentPage > 1): ?>
+                <li class="page-item">
+                    <a class="page-link" href="/topic?id=<?= $topic['id'] ?>&page=<?= $currentPage - 1 ?>">«</a>
+                </li>
+            <?php endif; ?>
+
+            <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+                <li class="page-item <?= $i === $currentPage ? 'active' : '' ?>">
+                    <a class="page-link" href="/topic?id=<?= $topic['id'] ?>&page=<?= $i ?>"><?= $i ?></a>
+                </li>
+            <?php endfor; ?>
+
+            <?php if ($currentPage < $totalPages): ?>
+                <li class="page-item">
+                    <a class="page-link" href="/topic?id=<?= $topic['id'] ?>&page=<?= $currentPage + 1 ?>">»</a>
+                </li>
+            <?php endif; ?>
+        </ul>
+    </nav>
+<?php endif; ?>
 
 <?php if (!$topic['is_locked'] && isset($_SESSION['user_id'])): ?>
     <div class="card mt-4">
@@ -111,7 +175,7 @@
             <form action="/topic/reply" method="POST">
                 <input type="hidden" name="topic_id" value="<?= $topic['id'] ?>">
                 <div class="mb-3">
-                    <textarea name="content" class="form-control" rows="3" required></textarea>
+                    <textarea name="content" id="replyContent" class="form-control" rows="3" required></textarea>
                 </div>
                 <button type="submit" class="btn btn-primary">Изпрати</button>
             </form>
@@ -120,5 +184,17 @@
 <?php elseif ($topic['is_locked']): ?>
     <div class="alert alert-warning">Тази тема е заключена за нови отговори.</div>
 <?php endif; ?>
+
+<script>
+    function quotePost(username, content) {
+        const textarea = document.getElementById('replyContent');
+        if (textarea) {
+            const quote = '[quote=' + username + ']' + content + '[/quote]\n\n';
+            textarea.value = quote + textarea.value;
+            textarea.focus();
+            textarea.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+</script>
 
 <?php require_once __DIR__ . '/../layouts/footer.php'; ?>

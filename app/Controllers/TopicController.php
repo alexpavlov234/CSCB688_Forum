@@ -3,6 +3,7 @@ namespace App\Controllers;
 use App\Models\Topic;
 use App\Models\Category;
 use App\Models\Post;
+use App\Models\Report;
 
 class TopicController extends BaseController
 {
@@ -13,13 +14,23 @@ class TopicController extends BaseController
         if (!$categoryId)
             $this->redirect('/');
 
+        $page = max(1, (int) ($_GET['page'] ?? 1));
+        $perPage = 10;
+
         $categoryModel = new Category();
         $topicModel = new Topic();
 
         $category = $categoryModel->getById($categoryId);
-        $topics = $topicModel->getByCategoryId($categoryId);
+        $topics = $topicModel->getByCategoryIdPaginated($categoryId, $page, $perPage);
+        $totalTopics = $topicModel->getCountByCategoryId($categoryId);
+        $totalPages = ceil($totalTopics / $perPage);
 
-        $this->view('topic/index', ['category' => $category, 'topics' => $topics]);
+        $this->view('topic/index', [
+            'category' => $category,
+            'topics' => $topics,
+            'currentPage' => $page,
+            'totalPages' => $totalPages
+        ]);
     }
 
     public function show()
@@ -28,22 +39,31 @@ class TopicController extends BaseController
         if (!$topicId)
             $this->redirect('/');
 
+        $page = max(1, (int) ($_GET['page'] ?? 1));
+        $perPage = 15;
+
         $topicModel = new Topic();
         $postModel = new Post();
 
-        // Increment view count
         $topicModel->incrementViewCount($topicId);
 
         $topic = $topicModel->getById($topicId);
-        $posts = $postModel->getByTopicId($topicId);
+        $posts = $postModel->getByTopicIdPaginated($topicId, $page, $perPage);
+        $totalPosts = $postModel->getCountByTopicId($topicId);
+        $totalPages = ceil($totalPosts / $perPage);
 
-        // Get liked post IDs for current user
         $likedPostIds = [];
         if ($this->isLoggedIn()) {
             $likedPostIds = $postModel->getLikedPostIds($topicId, $_SESSION['user_id']);
         }
 
-        $this->view('topic/show', ['topic' => $topic, 'posts' => $posts, 'likedPostIds' => $likedPostIds]);
+        $this->view('topic/show', [
+            'topic' => $topic,
+            'posts' => $posts,
+            'likedPostIds' => $likedPostIds,
+            'currentPage' => $page,
+            'totalPages' => $totalPages
+        ]);
     }
 
     public function create()
@@ -230,6 +250,23 @@ class TopicController extends BaseController
         if ($postId) {
             $postModel = new Post();
             $postModel->unlike($postId, $_SESSION['user_id']);
+        }
+
+        $this->redirect('/topic?id=' . $topicId);
+    }
+
+    public function reportPost()
+    {
+        if (!$this->isLoggedIn())
+            $this->redirect('/login');
+
+        $postId = $_POST['post_id'] ?? null;
+        $topicId = $_POST['topic_id'] ?? null;
+        $reason = $_POST['reason'] ?? '';
+
+        if ($postId && $reason) {
+            $reportModel = new Report();
+            $reportModel->create($_SESSION['user_id'], $postId, null, $reason);
         }
 
         $this->redirect('/topic?id=' . $topicId);

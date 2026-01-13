@@ -42,4 +42,28 @@
     <?php endif; ?>
 </div>
 
+<?php if ($totalPages > 1): ?>
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+            <?php if ($currentPage > 1): ?>
+                <li class="page-item">
+                    <a class="page-link" href="/category?id=<?= $category['id'] ?>&page=<?= $currentPage - 1 ?>">«</a>
+                </li>
+            <?php endif; ?>
+
+            <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+                <li class="page-item <?= $i === $currentPage ? 'active' : '' ?>">
+                    <a class="page-link" href="/category?id=<?= $category['id'] ?>&page=<?= $i ?>"><?= $i ?></a>
+                </li>
+            <?php endfor; ?>
+
+            <?php if ($currentPage < $totalPages): ?>
+                <li class="page-item">
+                    <a class="page-link" href="/category?id=<?= $category['id'] ?>&page=<?= $currentPage + 1 ?>">»</a>
+                </li>
+            <?php endif; ?>
+        </ul>
+    </nav>
+<?php endif; ?>
+
 <?php require_once __DIR__ . '/../layouts/footer.php'; ?>

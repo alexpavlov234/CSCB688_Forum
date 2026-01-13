@@ -73,4 +73,10 @@ $router->post('/admin/topic/unpin', [AdminController::class, 'unpinTopic']);
 $router->post('/post/like', [TopicController::class, 'likePost']);
 $router->post('/post/unlike', [TopicController::class, 'unlikePost']);
 
+// Reports
+$router->post('/post/report', [TopicController::class, 'reportPost']);
+$router->get('/admin/reports', [AdminController::class, 'reports']);
+$router->post('/admin/report/review', [AdminController::class, 'reviewReport']);
+$router->post('/admin/report/dismiss', [AdminController::class, 'dismissReport']);
+
 $router->resolve();

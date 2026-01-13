@@ -5,6 +5,7 @@ use App\Models\Category;
 use App\Models\User;
 use App\Models\Topic;
 use App\Models\Post;
+use App\Models\Report;
 
 class AdminController extends BaseController
 {
@@ -24,11 +25,13 @@ class AdminController extends BaseController
         $userModel = new User();
         $topicModel = new Topic();
         $postModel = new Post();
+        $reportModel = new Report();
 
         $stats = [
             'users' => $userModel->getTotalCount(),
             'topics' => $topicModel->getTotalCount(),
-            'posts' => $postModel->getTotalCount()
+            'posts' => $postModel->getTotalCount(),
+            'reports' => $reportModel->getPendingCount()
         ];
 
         $this->view('admin/dashboard', ['stats' => $stats]);
@@ -157,5 +160,30 @@ class AdminController extends BaseController
         $topicModel = new Topic();
         $topicModel->unpin($id);
         $this->redirect('/admin/topics');
+    }
+
+    public function reports()
+    {
+        $this->ensureAdmin();
+        $reportModel = new Report();
+        $this->view('admin/reports', ['reports' => $reportModel->getAll()]);
+    }
+
+    public function reviewReport()
+    {
+        $this->ensureAdmin();
+        $id = $_POST['id'];
+        $reportModel = new Report();
+        $reportModel->updateStatus($id, 'reviewed');
+        $this->redirect('/admin/reports');
+    }
+
+    public function dismissReport()
+    {
+        $this->ensureAdmin();
+        $id = $_POST['id'];
+        $reportModel = new Report();
+        $reportModel->updateStatus($id, 'dismissed');
+        $this->redirect('/admin/reports');
     }
 }

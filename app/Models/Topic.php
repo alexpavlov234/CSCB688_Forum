@@ -114,4 +114,30 @@ class Topic
         $stmt = $this->db->prepare("UPDATE topics SET view_count = view_count + 1 WHERE id = ?");
         return $stmt->execute([$id]);
     }
+
+    public function getByCategoryIdPaginated($categoryId, $page = 1, $perPage = 10)
+    {
+        $offset = ($page - 1) * $perPage;
+        $sql = "SELECT t.*, u.username, 
+                (SELECT COUNT(*) FROM posts WHERE topic_id = t.id) as reply_count,
+                (SELECT created_at FROM posts WHERE topic_id = t.id ORDER BY created_at DESC LIMIT 1) as last_activity
+                FROM topics t
+                JOIN users u ON t.user_id = u.id
+                WHERE t.category_id = ?
+                ORDER BY t.is_pinned DESC, last_activity DESC
+                LIMIT ? OFFSET ?";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bindValue(1, $categoryId, \PDO::PARAM_INT);
+        $stmt->bindValue(2, $perPage, \PDO::PARAM_INT);
+        $stmt->bindValue(3, $offset, \PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    public function getCountByCategoryId($categoryId)
+    {
+        $stmt = $this->db->prepare("SELECT COUNT(*) FROM topics WHERE category_id = ?");
+        $stmt->execute([$categoryId]);
+        return $stmt->fetchColumn();
+    }
 }

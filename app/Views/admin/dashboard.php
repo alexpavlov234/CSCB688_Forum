@@ -57,6 +57,21 @@
                 </div>
             </div>
         </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center py-4">
+                    <h3 class="card-title mb-3">
+                        Докладвания
+                        <?php if (($stats['reports'] ?? 0) > 0): ?>
+                            <span class="badge bg-danger"><?= $stats['reports'] ?></span>
+                        <?php endif; ?>
+                    </h3>
+                    <p class="card-text text-muted mb-4">Преглед на сигнали от потребители.</p>
+                    <a href="/admin/reports" class="btn btn-outline-warning px-4">Управление</a>
+                </div>
+            </div>
+        </div>
     </div>
 
 <?php require_once __DIR__ . '/../layouts/footer.php'; ?>

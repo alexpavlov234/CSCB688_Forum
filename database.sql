@@ -57,6 +57,23 @@ CREATE TABLE post_likes (
     FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 );
 
+CREATE TABLE reports (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    reporter_id INT NOT NULL,
+    post_id INT DEFAULT NULL,
+    reported_user_id INT DEFAULT NULL,
+    reason TEXT NOT NULL,
+    status ENUM(
+        'pending',
+        'reviewed',
+        'dismissed'
+    ) DEFAULT 'pending',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (reporter_id) REFERENCES users (id) ON DELETE CASCADE,
+    FOREIGN KEY (post_id) REFERENCES posts (id) ON DELETE CASCADE,
+    FOREIGN KEY (reported_user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
 INSERT INTO
     categories (
         title,
