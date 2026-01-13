@@ -29,10 +29,10 @@ class BaseController
         }
     }
 
-    protected function view($view, $data = [])
+    protected function view($viewName, $data = [])
     {
         extract($data);
-        require_once __DIR__ . '/../Views/' . $view . '.php';
+        require_once __DIR__ . '/../Views/' . $viewName . '.php';
     }
 
     protected function redirect($url)

@@ -14,22 +14,35 @@
                 <form action="/messages/store" method="POST">
                     <?php $this->csrfField(); ?>
                     <div class="mb-3">
-                        <label class="form-label">Получател (Потребителско име)</label>
+                        <label class="form-label d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined">person</span>
+                            Получател (Потребителско име)
+                        </label>
                         <input type="text" name="username" class="form-control"
                             value="<?= htmlspecialchars($receiverName ?? '') ?>" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Тема</label>
+                        <label class="form-label d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined">subject</span>
+                            Тема
+                        </label>
                         <input type="text" name="subject" class="form-control"
                             value="<?= htmlspecialchars($subject ?? '') ?>" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Съобщение</label>
+                        <label class="form-label d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined">notes</span>
+                            Съобщение
+                        </label>
                         <textarea name="content" class="form-control rich-text" rows="8"
                             required><?= htmlspecialchars($content ?? '') ?></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary">Изпрати</button>
-                    <a href="/messages" class="btn btn-secondary">Отказ</a>
+                    <button type="submit" class="btn btn-primary d-flex align-items-center gap-2">
+                        <span class="material-symbols-outlined">send</span> Изпрати
+                    </button>
+                    <a href="/messages" class="btn btn-secondary d-flex align-items-center gap-2">
+                        <span class="material-symbols-outlined">cancel</span> Отказ
+                    </a>
                 </form>
             </div>
         </div>

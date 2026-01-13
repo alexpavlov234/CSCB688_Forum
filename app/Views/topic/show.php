@@ -75,7 +75,9 @@
             </div>
         </div>
         <div class="card-body">
-            <p class="card-text"><?= nl2br(htmlspecialchars($post['content'])) ?></p>
+            <div class="message-content">
+                <?= $post['content'] ?>
+            </div>
 
             <!-- User Signature -->
             <?php if (!empty($post['signature'])): ?>
