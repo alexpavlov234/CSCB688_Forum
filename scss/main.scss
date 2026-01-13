@@ -1,165 +1,145 @@
+// ==========================================================================
+// Bootstrap Variable Overrides
+// Дефинираме тези ПРЕДИ импорта на Bootstrap, за да ги презапише
+// ==========================================================================
+
+// Цветова схема
 $primary: #4a5568;
 $secondary: #718096;
 $success: #48bb78;
 $danger: #c53030;
-$light-bg: #f7fafc;
-$border-color: #cbd5e0;
+$light: #f7fafc;
 
+// Border Radius
 $border-radius: 0.25rem;
 $border-radius-lg: 0.35rem;
 $border-radius-sm: 0.15rem;
 
+// Body
 $body-bg: #e2e8f0;
+$body-color: #2d3748;
 $font-family-sans-serif: 'Arial', 'Helvetica', sans-serif;
 
-$spacer: 0.75rem;
+// Spacer - влияе на utility класовете mb-*, mt-* и др.
+$spacer: 1rem;
 
+// Card
+$card-border-color: #cbd5e0;
+$card-cap-bg: $light;
+
+// List group
+$list-group-border-color: #cbd5e0;
+$list-group-hover-bg: #edf2f7;
+
+// Breadcrumb
+$breadcrumb-bg: $light;
+$breadcrumb-padding-y: 0.5rem;
+$breadcrumb-padding-x: 0.75rem;
+
+// ==========================================================================
+// Bootstrap Import
+// ==========================================================================
 @import "../node_modules/bootstrap/scss/bootstrap";
+
+// ==========================================================================
+// Custom Styles (само неща, които Bootstrap не покрива с променливи)
+// ==========================================================================
 
 body {
   font-size: 0.9rem;
   line-height: 1.4;
 }
 
+// Main content area
 .main-content {
   min-height: 80vh;
   padding-top: 1rem;
 }
 
+// Navbar customizations
 .navbar {
-  padding: 0.5rem 1rem;
-  background-color: $primary !important;
-
   .navbar-brand {
     font-size: 1.1rem;
     font-weight: normal;
   }
 
   .nav-link {
-    padding: 0.4rem 0.8rem;
     font-size: 0.9rem;
   }
 }
 
+// Card adjustments (само неща, които не се контролират от променливи)
 .card {
-  border: 1px solid $border-color;
   box-shadow: none;
-  margin-bottom: 0.5rem;
 
   .card-header {
-    background-color: $light-bg;
-    border-bottom: 1px solid $border-color;
-    padding: 0.5rem 0.75rem;
     font-size: 0.9rem;
     font-weight: 600;
   }
-
-  .card-body {
-    padding: 0.75rem;
-  }
 }
 
+// List group item adjustments
 .list-group-item {
-  padding: 0.6rem 1rem;
-  border-color: $border-color;
-
-  &:hover {
-    background-color: #edf2f7;
-  }
-
   h5 {
     font-size: 1rem;
-    margin-bottom: 0.25rem;
     font-weight: 600;
   }
 
-  p, small {
+  p,
+  small {
     font-size: 0.85rem;
-    margin-bottom: 0.1rem;
   }
 }
 
+// Button adjustments
 .btn {
-  padding: 0.4rem 0.8rem;
   font-size: 0.875rem;
   font-weight: normal;
-  border-radius: $border-radius-sm;
 }
 
-.btn-primary {
-  background-color: $primary;
-  border-color: darken($primary, 5%);
-}
-
-.btn-success {
-  background-color: $success;
-  border-color: darken($success, 5%);
-}
-
-// Breadcrumbs - по-компактни
+// Breadcrumb styling (Bootstrap 5 не прилага bg по подразбиране)
 .breadcrumb {
-  padding: 0.5rem 0.75rem;
-  background-color: $light-bg;
   font-size: 0.85rem;
-  margin-bottom: 0.75rem;
+  background-color: $light;
+  padding: 0.5rem 0.75rem;
+  border-radius: $border-radius;
+  margin-bottom: 1rem;
 }
 
+// Alert adjustments
 .alert {
-  padding: 0.6rem 0.8rem;
   font-size: 0.9rem;
 }
 
+// Badge adjustments
 .badge {
   font-size: 0.75rem;
-  padding: 0.25em 0.5em;
 }
 
+// Footer
 footer {
-  padding: 1rem 0 !important;
   font-size: 0.85rem;
-  background-color: $primary !important;
 }
 
-.form-control, .form-select {
-  padding: 0.5rem 0.75rem;
+// Form adjustments
+.form-control,
+.form-select {
   font-size: 0.9rem;
 }
 
-textarea.form-control {
-  font-size: 0.9rem;
-}
-
+// Heading sizes
 h1 {
   font-size: 1.75rem;
-  margin-bottom: 1rem;
 }
 
 h2 {
   font-size: 1.4rem;
-  margin-bottom: 0.75rem;
 }
 
 h3 {
   font-size: 1.2rem;
-  margin-bottom: 0.5rem;
 }
 
 h5 {
   font-size: 1rem;
-}
-
-.mb-3 {
-  margin-bottom: 0.75rem !important;
-}
-
-.mb-4 {
-  margin-bottom: 1rem !important;
-}
-
-.mt-4 {
-  margin-top: 1rem !important;
-}
-
-.mt-5 {
-  margin-top: 1.5rem !important;
 }

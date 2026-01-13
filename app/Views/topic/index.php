@@ -20,17 +20,19 @@
         <?php else: ?>
             <?php foreach ($topics as $topic): ?>
                 <a href="/topic?id=<?= $topic['id'] ?>" class="list-group-item list-group-item-action">
-                    <div class="d-flex w-100 justify-content-between">
-                        <h5 class="mb-1">
-                            <?php if($topic['is_locked']): ?>🔒<?php endif; ?>
-                            <?= htmlspecialchars($topic['title']) ?>
-                        </h5>
-                        <small>Последно: <?= date('d.m.Y H:i', strtotime($topic['last_activity'] ?? $topic['created_at'])) ?></small>
+                    <div class="d-flex w-100 justify-content-between align-items-start">
+                        <div>
+                            <h5 class="mb-1">
+                                <?php if($topic['is_locked']): ?>🔒<?php endif; ?>
+                                <?= htmlspecialchars($topic['title']) ?>
+                            </h5>
+                            <p class="mb-1 text-muted small">
+                                Автор: <strong><?= htmlspecialchars($topic['username']) ?></strong>
+                                &middot; Отговори: <?= $topic['reply_count'] ?>
+                            </p>
+                        </div>
+                        <small class="text-muted">Последно: <?= date('d.m.Y H:i', strtotime($topic['last_activity'] ?? $topic['created_at'])) ?></small>
                     </div>
-                    <p class="mb-1">
-                        Автор: <a href="/profile?id=<?= $topic['user_id'] ?>"><?= htmlspecialchars($topic['username']) ?></a>
-                    </p>
-                    <small>Отговори: <?= $topic['reply_count'] ?></small>
                 </a>
             <?php endforeach; ?>
         <?php endif; ?>
