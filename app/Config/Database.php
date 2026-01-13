@@ -12,7 +12,7 @@ class Database {
         $host = 'localhost';
         $db   = 'forum_db';
         $user = 'root';
-        $pass = '1234';
+        $pass = ''; // Enter your database password here
         $charset = 'utf8mb4';
 
         $dsn = "mysql:host=$host;dbname=$db;charset=$charset";

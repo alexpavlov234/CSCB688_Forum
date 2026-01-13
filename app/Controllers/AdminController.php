@@ -89,8 +89,6 @@ class AdminController extends BaseController
         $this->redirect('/admin/categories');
     }
 
-    // --- Потребители ---
-
     public function users()
     {
         $userModel = new User();

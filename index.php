@@ -12,7 +12,6 @@ use App\Controllers\AdminController;
 
 $router = new Router();
 
-// Дефиниране на маршрути
 $router->get('/', [HomeController::class, 'index']);
 $router->get('/login', [AuthController::class, 'login']);
 $router->post('/login', [AuthController::class, 'handleLogin']);

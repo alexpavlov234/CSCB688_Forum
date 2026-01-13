@@ -73,7 +73,6 @@ class MessageController extends BaseController
         $messageModel = new Message();
         $messageModel->send($senderId, $receiver['id'], $subject, $content);
 
-        // Notify receiver
         $notificationModel = new \App\Models\Notification();
         $notificationModel->create($receiver['id'], 'system', 0, 'Имате ново лично съобщение от ' . $_SESSION['username']);
 
