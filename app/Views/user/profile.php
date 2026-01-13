@@ -6,7 +6,7 @@
             <div class="card-body text-center">
                 <div class="rounded-circle bg-secondary d-flex justify-content-center align-items-center mx-auto mb-3"
                     style="width: 150px; height: 150px; font-size: 3rem; color: white;">
-                    <?= strtoupper(substr($user['username'], 0, 1)) ?>
+                    <?= mb_strtoupper(mb_substr($user['username'], 0, 1, 'UTF-8'), 'UTF-8') ?>
                 </div>
 
                 <h3 class="card-title">

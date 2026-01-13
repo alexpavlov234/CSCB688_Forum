@@ -51,7 +51,7 @@
             <span class="d-flex align-items-center gap-2">
                 <div class="rounded-circle bg-secondary d-flex justify-content-center align-items-center"
                     style="width: 40px; height: 40px; font-size: 1.2rem; color: white; font-weight: 600;">
-                    <?= strtoupper(substr($post['username'], 0, 1)) ?>
+                    <?= mb_strtoupper(mb_substr($post['username'], 0, 1, 'UTF-8'), 'UTF-8') ?>
                 </div>
                 <div>
                     <strong><a
@@ -212,12 +212,19 @@
 
 <script>
     function quotePost(username, content) {
-        const textarea = document.getElementById('replyContent');
-        if (textarea) {
-            const quote = '[quote=' + username + ']' + content + '[/quote]\n\n';
-            textarea.value = quote + textarea.value;
-            textarea.focus();
-            textarea.scrollIntoView({ behavior: 'smooth' });
+        const editor = $('#replyContent');
+        if (editor.length) {
+            // Strip HTML tags from content for cleaner quote
+            const cleanContent = content.replace(/<[^>]*>/g, '');
+            const quote = '<blockquote><strong>' + username + ' написа:</strong><br>' + cleanContent + '</blockquote><p><br></p>';
+            
+            // Use Summernote API to insert content
+            editor.summernote('code', quote + editor.summernote('code'));
+            
+            // Scroll to editor
+            $('html, body').animate({
+                scrollTop: editor.closest('.card').offset().top - 100
+            }, 500);
         }
     }
 </script>

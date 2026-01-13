@@ -120,3 +120,43 @@ h3 {
 h5 {
   font-size: 1rem;
 }
+
+.note-editor.note-frame.fullscreen {
+  background-color: #fff !important;
+  z-index: 9999 !important;
+}
+
+.note-editor.note-frame.fullscreen .note-editable {
+  background-color: #fff !important;
+}
+
+.note-editor.note-frame.fullscreen .note-toolbar {
+  background-color: #f8f9fa !important;
+}
+
+.note-btn-group .dropdown-toggle::after {
+  display: none !important;
+}
+
+.note-editable blockquote,
+.message-content blockquote {
+  border-left: 4px solid #6c757d;
+  padding: 10px 20px;
+  margin: 15px 0;
+  background-color: #f8f9fa;
+  color: #495057;
+  font-style: italic;
+}
+
+.note-color .dropdown-menu {
+  min-width: 360px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  padding: 8px !important;
+}
+
+.note-color .note-palette {
+  flex: 1 1 auto;
+  margin: 0 4px;
+}
