@@ -1,17 +1,7 @@
 <?php
 session_start();
 
-spl_autoload_register(function ($class) {
-    $prefix = 'App\\';
-    $base_dir = __DIR__ . '/app/';
-    $len = strlen($prefix);
-    if (strncmp($prefix, $class, $len) !== 0)
-        return;
-    $relative_class = substr($class, $len);
-    $file = $base_dir . str_replace('\\', '/', $relative_class) . '.php';
-    if (file_exists($file))
-        require $file;
-});
+require __DIR__ . '/app/autoload.php';
 
 use App\Core\Router;
 use App\Controllers\HomeController;
@@ -31,6 +21,8 @@ $router->post('/register', [AuthController::class, 'handleRegister']);
 $router->get('/logout', [AuthController::class, 'logout']);
 
 $router->get('/profile', [UserController::class, 'profile']);
+$router->get('/profile/edit', [UserController::class, 'edit']);
+$router->post('/profile/update', [UserController::class, 'update']);
 
 $router->get('/category', [TopicController::class, 'index']);
 $router->get('/topic', [TopicController::class, 'show']);

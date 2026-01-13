@@ -10,11 +10,11 @@ class TopicController extends BaseController
 
     public function index()
     {
-        $categoryId = $_GET['id'] ?? null;
+        $categoryId = $this->input('id');
         if (!$categoryId)
             $this->redirect('/');
 
-        $page = max(1, (int) ($_GET['page'] ?? 1));
+        $page = max(1, (int) ($this->input('page', 1)));
         $perPage = 10;
 
         $categoryModel = new Category();
@@ -35,11 +35,11 @@ class TopicController extends BaseController
 
     public function show()
     {
-        $topicId = $_GET['id'] ?? null;
+        $topicId = $this->input('id');
         if (!$topicId)
             $this->redirect('/');
 
-        $page = max(1, (int) ($_GET['page'] ?? 1));
+        $page = max(1, (int) ($this->input('page', 1)));
         $perPage = 15;
 
         $topicModel = new Topic();
@@ -71,7 +71,7 @@ class TopicController extends BaseController
         if (!$this->isLoggedIn())
             $this->redirect('/login');
 
-        $categoryId = $_GET['category_id'] ?? null;
+        $categoryId = $this->input('category_id');
         if (!$categoryId)
             $this->redirect('/');
 
@@ -86,9 +86,9 @@ class TopicController extends BaseController
         if (!$this->isLoggedIn())
             $this->redirect('/login');
 
-        $categoryId = $_POST['category_id'];
-        $title = $_POST['title'];
-        $content = $_POST['content'];
+        $categoryId = $this->input('category_id');
+        $title = $this->input('title');
+        $content = $this->input('content');
         $userId = $_SESSION['user_id'];
 
         $topicModel = new Topic();
@@ -107,8 +107,8 @@ class TopicController extends BaseController
         if (!$this->isLoggedIn())
             $this->redirect('/login');
 
-        $topicId = $_POST['topic_id'];
-        $content = $_POST['content'];
+        $topicId = $this->input('topic_id');
+        $content = $this->input('content');
         $userId = $_SESSION['user_id'];
 
         // Проверка дали темата е заключена
@@ -129,7 +129,7 @@ class TopicController extends BaseController
     {
         if (!$this->isAdmin())
             die('Нямате права.');
-        $topicId = $_POST['topic_id'];
+        $topicId = $this->input('topic_id');
 
         $topicModel = new Topic();
         $topicModel->lock($topicId);
@@ -138,7 +138,7 @@ class TopicController extends BaseController
 
     public function editPost()
     {
-        $id = $_GET['id'] ?? null;
+        $id = $this->input('id');
         if (!$id)
             $this->redirect('/');
 
@@ -157,8 +157,8 @@ class TopicController extends BaseController
 
     public function updatePost()
     {
-        $id = $_POST['id'] ?? null;
-        $content = $_POST['content'] ?? '';
+        $id = $this->input('id');
+        $content = $this->input('content', '');
 
         $postModel = new Post();
         $post = $postModel->getById($id);
@@ -173,7 +173,7 @@ class TopicController extends BaseController
 
     public function deletePost()
     {
-        $id = $_POST['id'] ?? null;
+        $id = $this->input('id');
 
         $postModel = new Post();
         $post = $postModel->getById($id);
@@ -191,7 +191,7 @@ class TopicController extends BaseController
 
     public function edit()
     {
-        $id = $_GET['id'] ?? null;
+        $id = $this->input('id');
         if (!$id)
             $this->redirect('/');
 
@@ -207,8 +207,8 @@ class TopicController extends BaseController
 
     public function update()
     {
-        $id = $_POST['id'] ?? null;
-        $title = $_POST['title'] ?? '';
+        $id = $this->input('id');
+        $title = $this->input('title', '');
 
         $topicModel = new Topic();
         $topic = $topicModel->getById($id);
@@ -228,8 +228,8 @@ class TopicController extends BaseController
         if (!$this->isLoggedIn())
             $this->redirect('/login');
 
-        $postId = $_POST['post_id'] ?? null;
-        $topicId = $_POST['topic_id'] ?? null;
+        $postId = $this->input('post_id');
+        $topicId = $this->input('topic_id');
 
         if ($postId) {
             $postModel = new Post();
@@ -244,8 +244,8 @@ class TopicController extends BaseController
         if (!$this->isLoggedIn())
             $this->redirect('/login');
 
-        $postId = $_POST['post_id'] ?? null;
-        $topicId = $_POST['topic_id'] ?? null;
+        $postId = $this->input('post_id');
+        $topicId = $this->input('topic_id');
 
         if ($postId) {
             $postModel = new Post();
@@ -260,9 +260,9 @@ class TopicController extends BaseController
         if (!$this->isLoggedIn())
             $this->redirect('/login');
 
-        $postId = $_POST['post_id'] ?? null;
-        $topicId = $_POST['topic_id'] ?? null;
-        $reason = $_POST['reason'] ?? '';
+        $postId = $this->input('post_id');
+        $topicId = $this->input('topic_id');
+        $reason = $this->input('reason', '');
 
         if ($postId && $reason) {
             $reportModel = new Report();

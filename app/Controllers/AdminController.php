@@ -10,6 +10,11 @@ use App\Models\Report;
 class AdminController extends BaseController
 {
 
+    public function __construct()
+    {
+        $this->ensureAdmin();
+    }
+
     private function ensureAdmin()
     {
         if (!$this->isAdmin()) {
@@ -20,8 +25,6 @@ class AdminController extends BaseController
 
     public function index()
     {
-        $this->ensureAdmin();
-
         $userModel = new User();
         $topicModel = new Topic();
         $postModel = new Post();
@@ -41,15 +44,13 @@ class AdminController extends BaseController
 
     public function categories()
     {
-        $this->ensureAdmin();
         $catModel = new Category();
         $this->view('admin/categories', ['categories' => $catModel->getAll()]);
     }
 
     public function editCategory()
     {
-        $this->ensureAdmin();
-        $id = $_GET['id'] ?? null;
+        $id = $this->input('id');
         if (!$id)
             $this->redirect('/admin/categories');
 
@@ -60,11 +61,10 @@ class AdminController extends BaseController
 
     public function updateCategory()
     {
-        $this->ensureAdmin();
-        $id = $_POST['id'];
-        $title = $_POST['title'];
-        $description = $_POST['description'];
-        $sortOrder = $_POST['sort_order'];
+        $id = $this->input('id');
+        $title = $this->input('title');
+        $description = $this->input('description');
+        $sortOrder = $this->input('sort_order');
 
         $catModel = new Category();
         $catModel->update($id, $title, $description, $sortOrder);
@@ -73,10 +73,9 @@ class AdminController extends BaseController
 
     public function storeCategory()
     {
-        $this->ensureAdmin();
-        $title = $_POST['title'];
-        $description = $_POST['description'];
-        $sortOrder = $_POST['sort_order'] ?? 0;
+        $title = $this->input('title');
+        $description = $this->input('description');
+        $sortOrder = $this->input('sort_order', 0);
 
         $catModel = new Category();
         $catModel->create($title, $description, $sortOrder);
@@ -85,8 +84,7 @@ class AdminController extends BaseController
 
     public function deleteCategory()
     {
-        $this->ensureAdmin();
-        $id = $_POST['id'];
+        $id = $this->input('id');
         $catModel = new Category();
         $catModel->delete($id);
         $this->redirect('/admin/categories');
@@ -96,16 +94,15 @@ class AdminController extends BaseController
 
     public function users()
     {
-        $this->ensureAdmin();
         $userModel = new User();
         $this->view('admin/users', ['users' => $userModel->getAll()]);
     }
 
     public function blockUser()
     {
-        $this->ensureAdmin();
-        $userId = $_POST['user_id'];
-        $status = isset($_POST['unblock']) ? 0 : 1;
+        $userId = $this->input('user_id');
+        $unblock = $this->input('unblock');
+        $status = isset($unblock) ? 0 : 1;
         $userModel = new User();
         $userModel->toggleBlock($userId, $status);
         $this->redirect('/admin/users');
@@ -113,9 +110,8 @@ class AdminController extends BaseController
 
     public function changeRole()
     {
-        $this->ensureAdmin();
-        $userId = $_POST['user_id'];
-        $role = $_POST['role'];
+        $userId = $this->input('user_id');
+        $role = $this->input('role');
 
         if ($userId == $_SESSION['user_id']) {
             $this->redirect('/admin/users');
@@ -130,15 +126,13 @@ class AdminController extends BaseController
 
     public function topics()
     {
-        $this->ensureAdmin();
         $topicModel = new Topic();
         $this->view('admin/topics', ['topics' => $topicModel->getAllAdmin()]);
     }
 
     public function deleteTopic()
     {
-        $this->ensureAdmin();
-        $id = $_POST['id'];
+        $id = $this->input('id');
         $topicModel = new Topic();
         $topicModel->delete($id);
         $this->redirect('/admin/topics');
@@ -146,8 +140,7 @@ class AdminController extends BaseController
 
     public function pinTopic()
     {
-        $this->ensureAdmin();
-        $id = $_POST['id'];
+        $id = $this->input('id');
         $topicModel = new Topic();
         $topicModel->pin($id);
         $this->redirect('/admin/topics');
@@ -155,8 +148,7 @@ class AdminController extends BaseController
 
     public function unpinTopic()
     {
-        $this->ensureAdmin();
-        $id = $_POST['id'];
+        $id = $this->input('id');
         $topicModel = new Topic();
         $topicModel->unpin($id);
         $this->redirect('/admin/topics');
@@ -164,15 +156,13 @@ class AdminController extends BaseController
 
     public function reports()
     {
-        $this->ensureAdmin();
         $reportModel = new Report();
         $this->view('admin/reports', ['reports' => $reportModel->getAll()]);
     }
 
     public function reviewReport()
     {
-        $this->ensureAdmin();
-        $id = $_POST['id'];
+        $id = $this->input('id');
         $reportModel = new Report();
         $reportModel->updateStatus($id, 'reviewed');
         $this->redirect('/admin/reports');
@@ -180,8 +170,7 @@ class AdminController extends BaseController
 
     public function dismissReport()
     {
-        $this->ensureAdmin();
-        $id = $_POST['id'];
+        $id = $this->input('id');
         $reportModel = new Report();
         $reportModel->updateStatus($id, 'dismissed');
         $this->redirect('/admin/reports');

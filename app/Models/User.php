@@ -1,16 +1,11 @@
 <?php
 namespace App\Models;
-use App\Config\Database;
+use App\Core\Model;
 use PDO;
 
-class User
+class User extends Model
 {
-    private $db;
-
-    public function __construct()
-    {
-        $this->db = Database::getInstance();
-    }
+    // Constructor removed as it is handled by parent
 
     public function create($username, $email, $password)
     {
@@ -86,5 +81,17 @@ class User
     {
         $stmt = $this->db->prepare("UPDATE users SET role = ? WHERE id = ?");
         return $stmt->execute([$role, $id]);
+    }
+
+    public function updateProfile($id, $username, $email, $signature)
+    {
+        $stmt = $this->db->prepare("UPDATE users SET username = ?, email = ?, signature = ? WHERE id = ?");
+        return $stmt->execute([$username, $email, $signature, $id]);
+    }
+
+    public function updatePassword($id, $hash)
+    {
+        $stmt = $this->db->prepare("UPDATE users SET password = ? WHERE id = ?");
+        return $stmt->execute([$hash, $id]);
     }
 }

@@ -1,15 +1,13 @@
 <?php
 namespace App\Models;
-use App\Config\Database;
+use App\Core\Model;
 
-class Category {
-    private $db;
+class Category extends Model
+{
+    // Constructor removed as it is handled by parent
 
-    public function __construct() {
-        $this->db = Database::getInstance();
-    }
-
-    public function getAll() {
+    public function getAll()
+    {
         $sql = "SELECT c.*, 
                 (SELECT COUNT(*) FROM topics WHERE category_id = c.id) as topic_count,
                 (SELECT created_at FROM posts 
@@ -20,23 +18,27 @@ class Category {
         return $this->db->query($sql)->fetchAll();
     }
 
-    public function getById($id) {
+    public function getById($id)
+    {
         $stmt = $this->db->prepare("SELECT * FROM categories WHERE id = ?");
         $stmt->execute([$id]);
         return $stmt->fetch();
     }
 
-    public function create($title, $description, $sortOrder) {
+    public function create($title, $description, $sortOrder)
+    {
         $stmt = $this->db->prepare("INSERT INTO categories (title, description, sort_order) VALUES (?, ?, ?)");
         return $stmt->execute([$title, $description, $sortOrder]);
     }
 
-    public function delete($id) {
+    public function delete($id)
+    {
         $stmt = $this->db->prepare("DELETE FROM categories WHERE id = ?");
         return $stmt->execute([$id]);
     }
 
-    public function update($id, $title, $description, $sortOrder) {
+    public function update($id, $title, $description, $sortOrder)
+    {
         $stmt = $this->db->prepare("UPDATE categories SET title = ?, description = ?, sort_order = ? WHERE id = ?");
         return $stmt->execute([$title, $description, $sortOrder, $id]);
     }

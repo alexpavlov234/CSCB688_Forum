@@ -1,16 +1,11 @@
 <?php
 namespace App\Models;
-use App\Config\Database;
+use App\Core\Model;
 use PDO;
 
-class Post
+class Post extends Model
 {
-    private $db;
-
-    public function __construct()
-    {
-        $this->db = Database::getInstance();
-    }
+    // Constructor removed as it is handled by parent
 
     public function getByTopicId($topicId)
     {
