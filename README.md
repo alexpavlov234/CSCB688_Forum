@@ -5,7 +5,7 @@
 This is a university coursework project built for the CSCB688 web programming course at New Bulgarian University. The primary goal is to study and understand server-side web programming with PHP, session management, database interactions, and web application security. The application acts as a single-entry web project where all requests flow through [index.php](./index.php). It employs a custom-built Model-View-Controller (MVC) architecture to process actions, query data, and dynamically render views.
 
 ### Project Demonstration
-![Forum Web Interface](path/to/demo_placeholder.png)
+To be added
 
 ## End-User Guide
 
